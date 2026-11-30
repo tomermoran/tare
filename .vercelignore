@@ -1,0 +1,10 @@
+# Only the code goes to Vercel: no local database, env files or tooling.
+.env*
+!.env.example
+/data/*
+!/data/.gitkeep
+.claude
+.next
+node_modules
+storybook-static
+coverage
