@@ -15,6 +15,8 @@ const changed = status.stdout.split("\n").some((line) => /\.tsx?"?$/.test(line.t
 if (status.status !== 0 || !changed) process.exit(0);
 
 const checks = [
+  // Route types (PageProps, LayoutProps) live in .next/types; a fresh clone has none.
+  ["Route types (npx next typegen)", ["next", "typegen"]],
   ["Typecheck (npx tsc --noEmit)", ["tsc", "--noEmit"]],
   ["Unit tests (npx vitest run --project unit)", ["vitest", "run", "--project", "unit"]],
 ];

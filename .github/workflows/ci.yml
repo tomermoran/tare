@@ -31,6 +31,11 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # PageProps and LayoutProps are global types that Next.js generates into
+      # .next/types; a fresh checkout has none until typegen runs.
+      - name: Generate Next.js route types
+        run: npx next typegen
+
       - name: Typecheck
         run: npx tsc --noEmit
 

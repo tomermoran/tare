@@ -45,7 +45,8 @@ Built so far in phase 1:
 - `npm run dev`: the app on :3000
 - `npm run storybook`: the design system on :6006
 - `npm run lint`: ESLint, including the project rules in `eslint-rules/`
-- `npx tsc --noEmit`: typecheck
+- `npx tsc --noEmit`: typecheck. In a fresh clone run `npx next typegen` first:
+  it generates the global `PageProps` and `LayoutProps` types into `.next`
 - `npx vitest run --project unit`: domain logic, data access and actions, in
   Node, each test file on its own in-memory database
 - `npx vitest run --project storybook`: story tests, including accessibility

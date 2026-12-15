@@ -25,6 +25,7 @@ npm run storybook            # design system at http://localhost:6006
 
 ```bash
 npm run lint                           # ESLint, with the project rules in eslint-rules/
+npx next typegen                       # route types the typecheck needs
 npx tsc --noEmit                       # typecheck
 npx vitest run --project unit          # domain logic, data access and actions
 npx vitest run --project storybook     # story and accessibility tests (needs Playwright Chromium)
