@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint *)",
+      "Bash(npm run dev *)",
+      "Bash(npm run build *)",
+      "Bash(npm run storybook *)",
+      "Bash(npx tsc *)",
+      "Bash(npx vitest *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git blame *)",
+      "Bash(git rev-parse *)",
+      "Bash(git ls-files *)",
+      "Bash(git branch --show-current)",
+      "Bash(git branch --list *)",
+      "Bash(git branch -a)",
+      "Bash(git remote -v)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh issue view *)",
+      "Bash(gh issue list *)",
+      "Bash(gh run view *)",
+      "Bash(gh run list *)",
+      "Bash(gh repo view *)"
+    ],
+    "deny": [
+      "Read(./.env.local)",
+      "Read(./.env.production.local)",
+      "Bash(cat .env.local*)",
+      "Bash(cat .env.production.local*)",
+      "Bash(head * .env.local*)",
+      "Bash(head * .env.production.local*)",
+      "Bash(tail * .env.local*)",
+      "Bash(tail * .env.production.local*)",
+      "Bash(less .env.*)",
+      "Bash(npm run db:migrate:prod *)",
+      "Bash(npm run db:seed:prod *)",
+      "Bash(node --env-file=.env.production.local *)",
+      "Bash(tsx --env-file=.env.production.local *)",
+      "Bash(npx tsx --env-file=.env.production.local *)",
+      "Bash(vercel deploy --prod *)",
+      "Bash(vercel deploy * --prod *)",
+      "Bash(vercel --prod *)",
+      "Bash(npx vercel deploy --prod *)",
+      "Bash(npx vercel --prod *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/lint-file.mjs\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-before-stop.mjs\"",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}
