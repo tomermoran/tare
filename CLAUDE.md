@@ -81,11 +81,12 @@ live app or its data:
 
 - CI (`.github/workflows/ci.yml`) runs on every pull request and push to
   `main`: lint, typecheck, both Vitest projects, the drift evals and the build.
-- `.claude/settings.json` lints each TypeScript file Claude edits, and runs
-  the typecheck and unit tests before Claude finishes when `.ts`/`.tsx` files
-  have changed. It also blocks reading the local secret env files and running
-  the production scripts.
-- `REVIEW.md` tells Claude Code Review what counts as important.
+- Before Claude finishes, flow's check runs the commands in
+  `.flow/config.json` (lint, typecheck, unit tests) when code has changed on
+  the branch, committed or not.
+- `.claude/settings.json` blocks reading the local secret env files, running
+  the production scripts, merging, pushing to `main` and force-pushing.
+- `REVIEW.md` tells `/code-review` what counts as important.
 
 ## Rules
 
