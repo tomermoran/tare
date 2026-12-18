@@ -30,12 +30,29 @@ Mark a finding **Important** only when the change:
     small text, or shadows.
   - **No personal data** in the repo (see above).
 
+## Always check
+
+- **Household scoping:** every new data access function starts with
+  `requireHousehold()` and filters by that household; changing or linking a
+  row by ID goes through `assertOwned()`; new records take the session's
+  household, never one sent by the client; each new read or action adds its
+  case to `src/server/__tests__/isolation.test.ts` (see `src/server/README.md`).
+- **New queries live in `src/server/dal`**, not in pages, layouts, routes or
+  actions.
+- **Engine changes come with scenarios:** a rule change in `src/domain/drift`
+  or `src/domain/suggest` adds or updates a scenario that covers it.
+- **Every new component has a story**, with its text taken from `en.json`.
+- **Linked stories:** the acceptance criteria of the issues the pull request
+  closes are met.
+
 ## Don't report
 
 - Anything CI already enforces: lint (including the project rules in
   `eslint-rules/`), type errors, formatting, failing unit, story or
   accessibility tests, the drift evals, or the build.
 - Anything in files under `planning/`.
+- Planning documents under `docs/` and `specs/`, unless the pull request is
+  about them.
 
 ## Nits
 
