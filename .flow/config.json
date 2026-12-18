@@ -1,0 +1,21 @@
+{
+  "baseBranch": "main",
+  "checks": {
+    "filePattern": "\\.(ts|tsx|mjs)$",
+    "beforeFinish": [
+      "npm run lint",
+      "npx next typegen && npx tsc --noEmit",
+      "npx vitest run --project unit"
+    ]
+  },
+  "design": {
+    "prototypes": "storybook",
+    "viewports": ["mobile", "desktop"],
+    "themes": ["light"],
+    "figma": {
+      "enabled": false,
+      "fileUrl": ""
+    }
+  },
+  "evals": ["npm run evals:drift"]
+}
