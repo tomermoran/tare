@@ -27,6 +27,19 @@ Built so far in phase 1:
 - Production on Vercel with a Turso database, both in Frankfurt
   (see `DEPLOYMENT.md`).
 
+## Process
+
+This project follows the flow process (the `flow` plugin from
+tomermoran/product-workflow): `/flow:roadmap`, `/flow:release`,
+`/flow:feature`, `/flow:wave`, `/flow:ship`, `/flow:status`,
+`/flow:sync-spec`, `/flow:adr`. Roadmap: `docs/roadmap.md`. Each feature's
+spec, design, plan and tasks live in `specs/NNN-<feature>/`. Code review
+uses the built-in `/code-review` with the rules in `REVIEW.md`.
+
+- Status lives in GitHub; `docs/` and `specs/` hold intent.
+- Every change reaches `main` through a pull request that passes CI. The
+  person merges; agents never do.
+
 ## Stack
 
 - Next.js 16 (App Router, `src/`), React 19, TypeScript
@@ -76,45 +89,11 @@ live app or its data:
 
 ## Rules
 
-### No hardcoded strings (i18n-ready)
-- Every user-facing string lives in `src/i18n/messages/en.json`, read with
-  `useTranslations` / `getTranslations`. Keys are type-checked.
-- Components take text as props; they never contain copy.
-- Stories take their text from `en.json` too. Developer docs (`*.mdx`,
-  `src/stories/TokenDocs.tsx`) are the only place English is written inline.
-- Format numbers and units with `Intl` / next-intl's `useFormatter`, or the
-  helpers in `src/lib/units.ts`. Never concatenate a number and a unit by hand.
-
-### RTL-ready: logical CSS only
-- Use logical utilities: `ms-* me-* ps-* pe-* start-* end-* text-start
-  text-end border-s border-e rounded-s-* rounded-e-*`.
-- Never use `ml mr pl pr left right text-left text-right border-l border-r`.
-- Inline styles use `insetInlineStart`, `marginInlineEnd`, etc.
-- Check new components with Storybook's Direction toolbar toggle.
-
-### Canonical floats in the database
-- Measurements are `real` columns in one fixed unit: grams (dose, yield),
-  °C (temperature), bar (pressure).
-- Shot time is the exception: an `integer` in milliseconds, displayed in
-  seconds with one decimal (27.6 s), like a scale timer. Convert with
-  `msToSeconds` / `secondsToMs` in `src/lib/units.ts`.
-- Convert units only for display. Never store derived values (ratio, flow) or
-  formatted strings. Timestamps are integer ms since epoch, UTC.
-
-### Design system
-- Use semantic tokens (`paper surface surface-sunken line line-strong ink
-  ink-secondary ink-tertiary action on-action signal signal-subtle`), never the
-  raw `grey-*` steps, and never hex values in components.
-- Hierarchy comes from size, weight and spacing, not colour. Thin weights
-  (200/300) for large numbers and headings, 400 for small text. Numbers are
-  tabular everywhere (set globally).
-- `signal` is only for shot warnings (too fast, channelling). Form errors use
-  ink.
-- `ink-tertiary` is for large text only (it fails contrast below 18px).
-- No shadows. Separate with hairlines (`border-line`) and surface steps.
-- Japandi: generous whitespace, calm, minimal. When in doubt, remove.
-- Every component gets a story; story tests must pass axe accessibility
-  checks (`a11y.test: "error"`).
+Rules for one area of the code live in `.claude/rules/` and load only when
+Claude works there:
+- `ui.md` (components, routes, stories, styles, messages): no hardcoded
+  strings, logical CSS only, and the design system.
+- `data.md` (database, domain, server): canonical floats in the database.
 
 ### No personal data in the repo
 - The repo is public. Never put real people's names, emails or other personal
