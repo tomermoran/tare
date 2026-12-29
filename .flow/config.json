@@ -17,5 +17,10 @@
       "fileUrl": ""
     }
   },
+  "firstUse": {
+    "enabled": true,
+    "appUrl": "",
+    "start": ""
+  },
   "evals": ["npm run evals:drift"]
 }
