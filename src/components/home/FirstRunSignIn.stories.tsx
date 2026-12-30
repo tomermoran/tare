@@ -12,6 +12,7 @@ const meta = {
   component: FirstRunSignIn,
   args: {
     label: home.firstRun.haveAccount,
+    failedLabel: home.firstRun.signInFailed,
     deps: { link: fn(async () => ({ kind: "cancelled" as const })), completeRedirect: async () => null, canSwitch: async () => true, switchTo: async () => {} },
   },
   decorators: [
@@ -59,6 +60,20 @@ export const FindsAHistory: Story = {
     await userEvent.click(within(canvasElement).getByRole("button", { name: home.firstRun.haveAccount }));
     await waitFor(() => expect(within(document.body).getByRole("dialog", { name: sw.title })).toBeVisible());
     await userEvent.click(within(document.body).getByRole("button", { name: messages.actions.cancel }));
+  },
+};
+
+/** A failure speaks of signing in, as the link does, not of linking. */
+export const Failed: Story = {
+  args: {
+    deps: { link: async () => ({ kind: "failed" as const }), completeRedirect: async () => null, canSwitch: async () => true, switchTo: async () => {} },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: home.firstRun.haveAccount }));
+    await waitFor(() => expect(canvas.getByText(home.firstRun.signInFailed)).toBeVisible());
+    await expect(canvas.queryByText(messages.profile.linkFailed)).toBeNull();
+    await expect(canvas.getByRole("button", { name: messages.actions.retry })).toBeVisible();
   },
 };
 

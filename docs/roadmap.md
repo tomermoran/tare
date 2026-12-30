@@ -24,8 +24,7 @@ doesn't move any release.
 
 ## Which AI feature comes first
 
-**Recommended: bag scanning (#35).** It is awaiting the product manager's
-choice; the order above assumes it.
+**Bag scanning (#35) comes first.** The options compared:
 
 | Option | For | Against |
 | --- | --- | --- |
@@ -35,10 +34,6 @@ choice; the order above assumes it.
 
 The community features (#38, #39, #40) can't come first: they need shared
 shots, and matching people needs palate learning.
-
-**Choose palate learning instead** if showing the differentiator early matters
-more than a small, low-risk first AI release. Releases 1 and 2 then swap, and
-nothing else moves.
 
 ## Assumptions
 
@@ -51,7 +46,6 @@ nothing else moves.
 
 ## Open questions
 
-- Which AI feature comes first: scanning, palate learning or the Coach?
 - Is palate learning rules, AI or both? Decide when planning release 2.
 - Who supplies the Coach's guides, manuals and golden dataset, and under what
   licence? Decide before planning release 3.

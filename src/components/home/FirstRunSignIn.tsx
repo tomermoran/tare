@@ -11,13 +11,14 @@ import { Button } from "@/components/ui/Button/Button";
  * nothing is entered. It links first, so an unused Google account becomes
  * this device's, and one with a history is offered the switch.
  */
-export function FirstRunSignIn({ label, deps, onLinked }: { label: string; deps: GoogleLinkDeps; onLinked?: () => void }) {
+export function FirstRunSignIn({ label, failedLabel, deps, onLinked }: { label: string; failedLabel: string; deps: GoogleLinkDeps; onLinked?: () => void }) {
   const [linked, setLinked] = useState(false);
   if (linked) return null;
   return (
     <div className="mt-6 flex flex-col items-start gap-4">
       <GoogleLink
         deps={deps}
+        failedLabel={failedLabel}
         onLinked={() => {
           setLinked(true);
           onLinked?.();

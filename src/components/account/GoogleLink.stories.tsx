@@ -118,7 +118,7 @@ export const Failed: Story = {
 
 /**
  * This device has history: the switch is still offered, with a warning that
- * this phone's shots stay behind; nothing is merged (STORY-05-03-04 AC 3).
+ * this device's shots stay behind; nothing is merged (STORY-05-03-04 AC 3).
  */
 export const SwitchFromDeviceWithHistory: Story = {
   args: { result: taken, empty: false },

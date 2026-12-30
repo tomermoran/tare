@@ -43,7 +43,7 @@ function Controlled(props: {
   linked?: boolean;
   onSave: (name: string) => void;
   onLink?: () => void;
-  /** More than one login: the account section offers to leave. */
+  /** More than one login: the page offers to leave. */
   canLeave?: boolean;
 }) {
   const [name, setName] = useState(props.initial);
@@ -71,8 +71,8 @@ const meta = {
   parameters: { layout: "centered" },
   args: { initial: "", onSave: fn() },
   decorators: [
-    (Story) => (
-      <PhoneFrame>
+    (Story, { parameters }) => (
+      <PhoneFrame small={parameters.smallPhone === true}>
         <Story />
       </PhoneFrame>
     ),
@@ -134,6 +134,17 @@ export const AccountNotLinked: Story = {
   },
 };
 
+/** On a 375 x 667 phone, linking is in view without scrolling. */
+export const AccountNotLinkedSmallPhone: Story = {
+  parameters: { smallPhone: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const frame = canvas.getByTestId("phone-frame").getBoundingClientRect();
+    const link = canvas.getByRole("button", { name: profile.linkGoogle }).getBoundingClientRect();
+    await expect(link.bottom).toBeLessThanOrEqual(frame.bottom);
+  },
+};
+
 /** Linked: a statement, the label unchanged, and no way to unlink or sign out (AC 2, AC 5). */
 export const AccountLinked: Story = {
   args: { initial: "Sam", linked: true },
@@ -177,11 +188,15 @@ export const Saving: Story = {
   },
 };
 
-/** With more than one login, the account section offers to leave (STORY-05-02-07 AC 1); a household of one never sees it. */
+/** With more than one login, the page offers to leave, below the lists (STORY-05-02-07 AC 1); a household of one never sees it. */
 export const CanLeave: Story = {
   args: { initial: "Sam", linked: true, canLeave: true },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("button", { name: messages.leave.row })).toBeVisible();
+    const canvas = within(canvasElement);
+    const leave = canvas.getByRole("button", { name: messages.leave.row });
+    await expect(leave).toBeVisible();
+    const milks = canvas.getByRole("link", { name: new RegExp(profile.milks) });
+    await expect(milks.compareDocumentPosition(leave) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   },
 };
 

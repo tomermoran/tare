@@ -83,7 +83,7 @@ export async function FirstRun({ progress }: { progress: SetupProgress }) {
       </h1>
       <p className="text-body text-ink-secondary">{t("home.firstRun.body")}</p>
       <Checklist steps={steps} doneLabel={t("home.firstRun.done")} className="mt-4" />
-      {signIn && <FirstRunSignInLive label={t("home.firstRun.haveAccount")} />}
+      {signIn && <FirstRunSignInLive label={t("home.firstRun.haveAccount")} failedLabel={t("home.firstRun.signInFailed")} />}
     </section>
   );
 }
