@@ -57,9 +57,36 @@ From the CLI, `vercel deploy --prod` uploads the working folder.
 
 ## Sign-in
 
-Firebase only allows Google sign-in from listed domains. Add each production
-host (the `*.vercel.app` address and any custom domain) in the Firebase
-console under Authentication → Settings → Authorized domains.
+On iPhone, Google sign-in leaves Tare and comes back (a redirect). Safari 16.1
+and later only lets the result through when Firebase's helper pages are on
+Tare's own address, so `next.config.ts` passes `/__/auth/*` on to the Firebase
+project (`src/lib/firebase/authProxy.ts`). That does nothing until
+`NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` names Tare's address. `<host>` below is the
+production host people open, without `https://`, e.g. `tare-xi-five.vercel.app`.
+
+Do these in order. Changing the Vercel variable first breaks Google sign-in
+everywhere, desktop included, with `redirect_uri_mismatch`.
+
+1. **Deploy** the code with the proxy. `https://<host>/__/auth/handler` must
+   no longer be Tare's 404 page.
+2. **Google Cloud console**, in the Firebase project: APIs & Services →
+   Credentials → OAuth 2.0 Client IDs → "Web client (auto created by Google
+   Service)". Add, and keep what is already there:
+   - Authorized JavaScript origins: `https://<host>`
+   - Authorized redirect URIs: `https://<host>/__/auth/handler`
+3. **Firebase console**: Authentication → Settings → Authorized domains
+   includes `<host>`. Keep the `firebaseapp.com` entry.
+4. **Vercel**: Project → Settings → Environment Variables → Production. Set
+   `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` to `<host>` (no `https://`, no path).
+5. **Redeploy** production without the build cache: the value is built into
+   the browser code.
+
+Then run `docs/qa/google-sign-in.md`. To undo, set the variable back to
+`<project-id>.firebaseapp.com` and redeploy.
+
+Redirect sign-in works only on the one host in the variable, so share links to
+that host. Keep `firebaseapp.com` in `.env.local`: the helpers need HTTPS,
+which `localhost` doesn't have.
 
 ## Custom domain
 
@@ -68,8 +95,8 @@ vercel domains add example.com
 ```
 
 Then set the DNS records Vercel prints (usually an `A` record for the apex
-and a `CNAME` for `www`), add the domain to Firebase's authorized domains,
-set `APP_ORIGIN` to it, and redeploy.
+and a `CNAME` for `www`), set `APP_ORIGIN` to it, and repeat
+steps 2 to 5 of "Sign-in" for the new host.
 
 ## Checks after a deploy
 
