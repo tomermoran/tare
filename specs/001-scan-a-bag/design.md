@@ -22,7 +22,7 @@ on a wide screen, so desktop has one story per screen.
 - `BagAddScreen` takes an optional `coffeeFields`, so checking a scan reuses the
   bag form for the weight, dates and saving.
 
-## Choices to confirm
+## Choices approved with the screens
 
 - "Add a bag" opens on scanning. "Enter it yourself" leads to today's form, so
   entering by hand takes one more tap than now. Adding a bag from a coffee's own
@@ -45,4 +45,8 @@ connected in the session that built these screens.
 
 ## Review log
 
-No rounds yet.
+### 2026-12-30, round 1
+
+- **Feedback:** none; the product manager approved the screens as shown.
+- **Changed:** nothing.
+- **Spec changes:** none.
