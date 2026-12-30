@@ -17,8 +17,8 @@ your own Tare browser or Google account.
 - [ ] **1. iPhone, fresh tab.** Open Tare and add any machine (that is enough to
       count as history). Then Profile → "Link your Google account" and choose
       G1. You land back on Profile, which says "Linked to Google", and the
-      machine is still in Setup. *Before the fix
-      you landed back on Profile with nothing changed.*
+      machine is still in Setup. *The bug: you land back on Profile, not
+      linked, with no message.*
 - [ ] **2. iPhone, new fresh tab.** Start linking, then go back from Google's
       page. You are on Profile, not linked, with no error, and the button can be
       tapped again.
@@ -36,8 +36,8 @@ your own Tare browser or Google account.
 - [ ] **6. Same tab, switch.** Do it again and tap "Switch to that history".
       Brew says "Switched to your Tare history." and the machine from check
       1 is in Setup.
-- [ ] **7. iPhone, fresh tab with its own history.** Add a machine, then link G1 from
-      Profile. It warns that switching leaves this phone's shots behind. Cancel:
+- [ ] **7. iPhone, fresh tab with its own history.** Add a machine, then
+      link G1 from Profile. It warns that switching leaves this phone's shots behind. Cancel:
       the machine is still there and Profile is not linked.
 
 ## Join a household (#859)
@@ -50,10 +50,10 @@ and make an invite link for them. Send it to the iPhone.
       can be tapped again.
 - [ ] **9. Account with history.** Continue and choose G1. It says you already
       use Tare with your own history, and nothing is joined.
-- [ ] **10. Join.** Continue again and choose G3, which has no history. "Take over …'s profile?" appears; confirm, and
-      Brew says "You've joined. This profile is yours now."
+- [ ] **10. Join.** Continue again and choose G3, which has no history.
+      "Take over …'s profile?" appears; confirm, and Brew says "You've joined. This profile is yours now."
 - [ ] **11. Computer, pop-up.** Make a second invite, open it in a fresh window
-      and sign in with G3. A pop-up opens and closes, and it says you already use
+      and sign in with G1. A pop-up opens and closes, and it says you already use
       Tare with your own history.
 
 ## If a check fails
