@@ -8,16 +8,21 @@ import { Notice } from "@/components/ui/Notice/Notice";
 import { cx } from "@/lib/cx";
 
 /*
- * SCR-PROFILE (STORY-01-01-03): the profile name, Your lists, the Account
- * section and the app's name and version, in that order (design pattern 4;
- * People is added by its epic). Props only. The name field is empty
- * until renamed, with the role label in its hint, not as a placeholder.
- * A failed save keeps the typed name (AC 6).
+ * SCR-PROFILE (STORY-01-01-03): Account, the profile name, People, Your
+ * lists, leaving the household, and the app's name and version, in that
+ * order. Props only. The name field is empty until renamed, with the role
+ * label in its hint, not as a placeholder. A failed save keeps the typed
+ * name (AC 6).
  *
- * Account (STORY-05-03-01): not linked, a calm sentence and a plain text
+ * Account (STORY-05-03-01) comes first so linking is in view without
+ * scrolling: a history that isn't linked can be lost. It keeps its place once
+ * linked, in two short lines. Not linked, a calm sentence and a plain text
  * button with no Google logo or colour (`linkAction`, with its notices);
  * linked, a statement and nothing to unlink or sign out. Nothing from the
  * Google account is shown.
+ *
+ * Leaving the household (STORY-05-02-07) sits below the lists, away from the
+ * everyday settings.
  *
  * Your lists (STORY-02-05-07): Drinks and Milks, each a row with a one-line
  * summary ("9 drinks, 2 hidden") and a chevron that mirrors right to left.
@@ -94,6 +99,23 @@ export function ProfileScreen({
         <h1 className="text-h1">{labels.title}</h1>
       </div>
 
+      <section aria-labelledby="profile-account" className="flex flex-col gap-2">
+        <h2 id="profile-account" className="text-h3 text-ink">
+          {labels.accountTitle}
+        </h2>
+        {linked ? (
+          <>
+            <p className="text-body text-ink">{labels.linked}</p>
+            <p className="text-label text-ink-secondary">{labels.linkedBody}</p>
+          </>
+        ) : (
+          <>
+            <p className="text-body text-ink">{labels.account}</p>
+            {linkAction && <div className="mt-2 flex flex-col items-start gap-4">{linkAction}</div>}
+          </>
+        )}
+      </section>
+
       <form action={action} className="flex flex-col gap-4">
         <Input
           name="name"
@@ -136,23 +158,7 @@ export function ProfileScreen({
         </section>
       )}
 
-      <section aria-labelledby="profile-account" className="flex flex-col gap-2">
-        <h2 id="profile-account" className="text-h3 text-ink">
-          {labels.accountTitle}
-        </h2>
-        {linked ? (
-          <>
-            <p className="text-h3 font-light text-ink">{labels.linked}</p>
-            <p className="text-body text-ink-secondary">{labels.linkedBody}</p>
-          </>
-        ) : (
-          <>
-            <p className="text-body text-ink">{labels.account}</p>
-            {linkAction && <div className="mt-2 flex flex-col items-start gap-4">{linkAction}</div>}
-          </>
-        )}
-        {leaveAction && <div className="mt-2 flex flex-col items-start">{leaveAction}</div>}
-      </section>
+      {leaveAction && <div className="flex flex-col items-start">{leaveAction}</div>}
 
       <section aria-labelledby="profile-about" className="flex flex-col gap-2">
         <h2 id="profile-about" className="text-h3 text-ink">

@@ -31,11 +31,14 @@ export function GoogleLink({
   deps,
   onLinked,
   onSwitched = reloadToBrew,
+  failedLabel,
   children,
 }: {
   deps: GoogleLinkDeps;
   onLinked: () => void;
   onSwitched?: () => void;
+  /** What a failure says, where the trigger isn't called linking. */
+  failedLabel?: string;
   children: (link: { start: () => void; status: LinkStatus }) => ReactNode;
 }) {
   const t = useTranslations();
@@ -49,7 +52,7 @@ export function GoogleLink({
       {children({ start, status })}
       {status === "failed" && (
         <Notice urgent action={{ label: t("actions.retry"), onClick: start }}>
-          {t("profile.linkFailed")}
+          {failedLabel ?? t("profile.linkFailed")}
         </Notice>
       )}
       <SwitchSheet

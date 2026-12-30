@@ -18,6 +18,10 @@ combined freshness score.
 a real Google account are still open: joining a household (#859), linking
 Google (#879) and keeping two histories apart (#890).
 
+**Also before release 1:** a [landing page](../specs/003-landing-page/spec.md)
+that tells new visitors what Tare is and why to use it. It stands alone and
+doesn't move any release.
+
 ## Which AI feature comes first
 
 **Bag scanning (#35) comes first.** The options compared:

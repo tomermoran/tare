@@ -9,7 +9,7 @@ import {
   type User,
 } from "firebase/auth";
 import { firebaseAuth } from "./client";
-import { prefersRedirect, resultOf } from "./google";
+import { isPopupBlocked, prefersRedirect, resultOf } from "./google";
 
 /*
  * Signing in with Google to join a household (STORY-05-02-02, TD-11). This
@@ -63,6 +63,10 @@ export async function signInForJoining(options: { redirect?: boolean } = {}): Pr
       try {
         user = (await linkWithPopup(current, provider())).user;
       } catch (error) {
+        if (isPopupBlocked(error)) {
+          await linkWithRedirect(current, provider());
+          return { kind: "redirecting" };
+        }
         const next = await fromError(error);
         if (!isUser(next)) return next;
         user = next;
@@ -72,7 +76,13 @@ export async function signInForJoining(options: { redirect?: boolean } = {}): Pr
         await signInWithRedirect(auth, provider());
         return { kind: "redirecting" };
       }
-      user = (await signInWithPopup(auth, provider())).user;
+      try {
+        user = (await signInWithPopup(auth, provider())).user;
+      } catch (error) {
+        if (!isPopupBlocked(error)) throw error;
+        await signInWithRedirect(auth, provider());
+        return { kind: "redirecting" };
+      }
     }
     await exchange(user);
     return { kind: "signedIn" };

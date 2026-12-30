@@ -17,7 +17,7 @@ import { renamePersonaAction, type ProfileFormState } from "@/server/actions/pro
  * controlled, so a failed save keeps the typed name (AC 6); a saved name
  * comes back trimmed, and the pages showing the label refresh. Linking to
  * Google keeps the account, so it only shows as linked (STORY-05-03-01).
- * With more than one login, the account section offers to leave the
+ * With more than one login, the page offers to leave the
  * household; leaving reloads into the new household's Brew (STORY-05-02-07).
  */
 export function ProfileFlow({
