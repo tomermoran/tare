@@ -21,7 +21,6 @@ phone nearby, including someone adding their first bag.
   four tasting notes.
 - Reading the bag's weight, when it's printed.
 - One photo, with an optional second for details on the other side.
-  **(proposed)**
 - Labels in English and Hebrew. Names are kept as printed, not translated.
   **(proposed)**
 - Checking and correcting everything on one screen, then saving the coffee and
@@ -29,7 +28,7 @@ phone nearby, including someone adding their first bag.
 - Saving without web links. A scanned coffee stays private to the household
   until it's verified, like other additions. **(privacy proposed)**
 - Making links optional for coffees typed by hand, so a failed scan never leads
-  to a dead end. **(proposed)**
+  to a dead end. Equipment still needs links.
 - An eval with a pass rate against the release's targets, and monitoring that
   records outcomes and counts, never photos or label text.
 
@@ -64,22 +63,19 @@ phone nearby, including someone adding their first bag.
 - Scanning: in progress, taking longer than usual, failed, no label found,
   offline, scanning unavailable.
 - Check the details: everything read, some fields empty, required field missing,
-  second photo added, saving, save failed.
+  second photo added, coffee already in Tare, saving, save failed.
 
 ## Open questions
 
-1. How many photos can one scan use? Proposed: one, with an optional second.
-2. Can coffees typed by hand be saved without links? Proposed: yes. Equipment
-   still needs them.
-3. What happens when a scanned coffee has exactly the same roaster and name as
+1. What happens when a scanned coffee has exactly the same roaster and name as
    one the household can already see? Every merge goes live, so this feature
    could create duplicates before #935 ships. Proposed: offer the existing
    coffee on an exact match here, and leave everything less certain to #935.
-4. How is the person told that the photo goes to an outside AI provider?
+2. How is the person told that the photo goes to an outside AI provider?
    Proposed: one line beside the scan button, with no consent screen.
-5. Is there a limit on scans? Tare needs no sign-in, and each scan costs money.
-   Proposed: a daily limit per household, with typing always available. The
-   number is set in the plan.
+3. Is there a limit on scans? Tare needs no sign-in, and each scan costs money.
+   Proposed: a daily limit per household and one for the whole app, with typing
+   always available. The numbers are set in the plan.
 
 The AI provider and the source of the eval images are open questions in the
 release plan. They're needed before the plan stage, not before design. That plan
