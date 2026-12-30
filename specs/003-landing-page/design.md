@@ -55,4 +55,13 @@ blockers. The product manager agreed to six of its changes (round 3).
   - The note on linking Google says what could be lost without it.
 - **Spec changes:** none.
 
-Awaiting approval of the updated screens.
+### 2026-12-30, round 4
+
+- **Feedback:** should the page say something about "learning your taste", or is
+  "the way you like it" enough? The product manager agreed to keep "the way you
+  like it", and **approved the screens as final**.
+- **Changed:** nothing. Tare doesn't learn a person's taste yet: it answers how
+  each shot was rated and keeps the recipe that worked. Visitors couldn't find
+  the learning in the app. The headline is worth revisiting when learning ships
+  (release 2, `docs/roadmap.md`).
+- **Spec changes:** the reason is recorded under "Out of scope".

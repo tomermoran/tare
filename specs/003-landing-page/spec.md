@@ -34,6 +34,8 @@ it comes after the headline.
 - Any change to setup, sign-in or the app after "Start your journal".
 - Naming or ranking other products, testimonials, usage numbers, analytics.
 - AI features and palate learning: neither exists yet, so neither is mentioned.
+  The page says "the way you like it", never that Tare learns your taste. That
+  can change when learning ships (release 2).
 
 ## Acceptance at the feature level
 
@@ -64,6 +66,7 @@ it comes after the headline.
 | One change to try after an off shot | `src/domain/suggest` |
 | Grind follows the beans' age, after a saved recipe and a few measured shots | `src/domain/drift` (at least 3 shots) |
 | Re-dial one coffee and the other recipes can follow | `src/domain/servicing.ts`; the person confirms the shift |
+| The next bag of the same coffee starts from the recipe that worked | A recipe belongs to the coffee, not to one bag, unless the person chooses "this bag only" (`docs/spec.md`, DQ-29) |
 | Separate recipes for each person | Recipes belong to a persona |
 | Many other apps log shots, and some suggest a change | Store listings and sites of Beanconqueror, Degas, Tampio, Brewmie, Mr Beanbag, Espresso Metrix and HomeBarista, checked 2026-12-30 from copies dated October to December 2026 |
 
