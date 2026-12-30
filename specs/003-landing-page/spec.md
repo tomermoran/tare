@@ -9,6 +9,13 @@ so someone arriving from a portfolio can't tell what they're looking at.
 **Who it's for.** Someone who makes espresso at home and has never heard of
 Tare, and a portfolio visitor who may not make espresso at all.
 
+## Main message
+
+Tare helps you get the best espresso for your taste, with the equipment you
+have. The headline says this first, and says it positively: what you gain, not
+what goes wrong. Suggesting what to change after a shot is how Tare does it, so
+it comes after the headline.
+
 ## In scope
 
 - A page at `/` for anyone who hasn't started using Tare on this browser: what
@@ -38,6 +45,10 @@ Tare, and a portfolio visitor who may not make espresso at all.
 - Given an invitation link, when it's opened by a new visitor, then the
   invitation shows as before, not the landing page.
 
+- Given a first-time visitor, when they read only the headline and the line under
+  it, then they know that Tare is an espresso journal and that it works towards
+  their taste on their own equipment.
+
 ## Screens to design
 
 - Landing page: one state, at phone and desktop widths.
@@ -46,6 +57,8 @@ Tare, and a portfolio visitor who may not make espresso at all.
 
 | Claim | Where it comes from |
 | --- | --- |
+| Works towards your taste | Taste answers are relative to what's just right for that person, and suggestions follow them (`src/domain/suggest`) |
+| Works with your equipment | Recipes belong to one machine, grinder and basket; changes come in that grinder's own steps and within the basket's dose range |
 | One change to try after an off shot | `src/domain/suggest` |
 | Grind follows the beans' age, after a saved recipe and a few measured shots | `src/domain/drift` (at least 3 shots) |
 | Re-dial one coffee and the other recipes can follow | `src/domain/servicing.ts`; the person confirms the shift |
@@ -60,5 +73,8 @@ seven do the first, and Degas, Brewmie and Espresso Metrix mention the second.
 
 ## Open questions
 
+- Which headline? Options that fit the main message: "Your best espresso, from
+  the equipment you own"; "Espresso the way you like it, on your own machine";
+  "Get the best from your beans, your machine and your taste".
 - The app's own description still says it "learns your palate", which is planned
   for release 2. The landing page doesn't repeat it. Should the app's change too?
