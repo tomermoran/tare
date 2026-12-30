@@ -1,6 +1,6 @@
 # Design: Landing page
 
-Spec: `spec.md`.
+Spec: `spec.md`. Design pull request: #942.
 
 ## Screens
 
