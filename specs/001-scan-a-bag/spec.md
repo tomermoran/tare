@@ -29,6 +29,8 @@ phone nearby, including someone adding their first bag.
   until it's verified, like other additions. **(privacy proposed)**
 - Making links optional for coffees typed by hand, so a failed scan never leads
   to a dead end. Equipment still needs links.
+- Offering the existing coffee when the roaster and name exactly match one the
+  household can already see, so buying it again doesn't create a duplicate.
 - An eval with a pass rate against the release's targets, and monitoring that
   records outcomes and counts, never photos or label text.
 
@@ -36,8 +38,7 @@ phone nearby, including someone adding their first bag.
 
 - Reading the roast, packing or best-before date, lot or origin. They can still
   be entered by hand; a misread date would quietly throw off the freshness clock.
-- Recognising a coffee under a different spelling or language, and confirming a
-  match: that's `specs/002-recognise-a-coffee/` (#935).
+- Recognising a coffee under a different spelling or language: that's `specs/002-recognise-a-coffee/` (#935).
 - Barcodes, equipment, several bags in one photo, and suggested recipes.
 - Keeping the photo. It's used for the scan and then discarded. **(proposed)**
 
@@ -49,13 +50,14 @@ phone nearby, including someone adding their first bag.
   finishes, then that field is empty and never guessed.
 - Given a scan result, when the person corrects any field and saves, then the
   coffee and the bag are added with their corrections, with no link asked for.
+- Given a scanned roaster and name that exactly match a coffee the household can
+  see, when the person checks the details, then Tare offers that coffee, and
+  using it keeps its recipes and history.
 - Given the roaster, coffee name or weight is empty, when the person saves, then
   Tare asks for that field and keeps everything else.
-- Given a scan that fails, finds no coffee label or takes too long, when it
-  ends, then the person can try again or type the details, and keeps anything
-  they had already entered.
-- Given the camera is refused or missing, when the person wants to scan, then
-  they can choose a photo or type instead.
+- Given no camera, or a scan that fails, finds no label or takes too long, when
+  that happens, then the person can choose another photo or type the details, and
+  keeps anything they had already entered.
 
 ## Screens to design
 
@@ -67,13 +69,9 @@ phone nearby, including someone adding their first bag.
 
 ## Open questions
 
-1. What happens when a scanned coffee has exactly the same roaster and name as
-   one the household can already see? Every merge goes live, so this feature
-   could create duplicates before #935 ships. Proposed: offer the existing
-   coffee on an exact match here, and leave everything less certain to #935.
-2. How is the person told that the photo goes to an outside AI provider?
+1. How is the person told that the photo goes to an outside AI provider?
    Proposed: one line beside the scan button, with no consent screen.
-3. Is there a limit on scans? Tare needs no sign-in, and each scan costs money.
+2. Is there a limit on scans? Tare needs no sign-in, and each scan costs money.
    Proposed: a daily limit per household and one for the whole app, with typing
    always available. The numbers are set in the plan.
 
