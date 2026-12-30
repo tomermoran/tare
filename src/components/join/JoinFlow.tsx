@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { JOINED_FLAG } from "@/components/home/SwitchedNote";
 import { JoinScreen, type JoinView } from "@/components/screens/JoinScreen/JoinScreen";
+import { onPageRestored } from "@/lib/onPageRestored";
 import { checkJoinableAction, claimInviteAction } from "@/server/actions/joining";
 
 /** Set across Google's redirect, so the return finishes signing in. */
@@ -62,6 +63,9 @@ export function JoinFlow({ token, view: initial, name = "" }: { token: string; v
     // Runs once on return; afterSignIn reads the token it was rendered with.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Back from Google without choosing (iOS): the landing can be used again.
+  useEffect(() => onPageRestored(() => setView((v) => (v.kind === "landing" ? { ...v, busy: false } : v))), []);
 
   const signIn = async () => {
     setView({ ...landing, busy: true });
