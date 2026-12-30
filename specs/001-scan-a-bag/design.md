@@ -38,6 +38,14 @@ on a wide screen, so desktop has one story per screen.
 - Whether a refused camera can be detected depends on the browser. Choosing a
   photo is always on offer, so the flow works either way.
 
+## States added while planning
+
+For approval with the plan; built in wave 3.
+
+- Reading the label, file can't be opened: like ReadingFailed, without "Try again".
+- Check the details, coffee offered on saving: like CheckAlreadyInTare, scrolled
+  into view, saying that saving again adds a separate coffee.
+
 ## First-use check
 
 Not run. The check needs the project's `playwright` browser server, which wasn't
