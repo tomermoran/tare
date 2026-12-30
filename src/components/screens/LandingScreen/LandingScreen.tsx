@@ -101,7 +101,7 @@ export function LandingScreen({ startHref }: { startHref: string }) {
       <section className="flex flex-col gap-8">
         <h2 className="text-h2 text-balance text-ink lg:text-h1">{t("landing.compare.title")}</h2>
         <dl className="border-t border-line">
-          {(["notebook", "apps", "not"] as const).map((k) => (
+          {(["feel", "notebook", "apps", "not"] as const).map((k) => (
             <div key={k} className="grid gap-2 border-b border-line py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12 lg:py-8">
               <dt className="text-h3 text-ink">{t(`landing.compare.${k}.title`)}</dt>
               <dd className="max-w-[60ch] text-body text-ink-secondary">{t(`landing.compare.${k}.body`)}</dd>

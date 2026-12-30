@@ -5,20 +5,20 @@ import { useState } from "react";
 import { ChipGroup } from "@/components/ui/ChipGroup/ChipGroup";
 import { ShotValues } from "@/components/ui/ShotValues/ShotValues";
 import { SuggestionCard } from "@/components/ui/SuggestionCard/SuggestionCard";
-import { suggest, type Answers, type SuggestInput } from "@/domain/suggest";
+import { suggest, type Answers } from "@/domain/suggest";
 import { suggestionWords } from "@/lib/suggestionWords";
+import { msToSeconds } from "@/lib/units";
 
 const SHOT = { grind: 15, dose: 18, yield: 38, timeMs: 27_600 };
 const UNANSWERED: Answers = { balance: null, strength: null, body: null, sweetness: null };
 
 const TASTES = {
-  sour: { answers: { ...UNANSWERED, balance: -2 }, tags: [] },
-  bitter: { answers: { ...UNANSWERED, balance: 1 }, tags: [] },
-  weak: { answers: { ...UNANSWERED, strength: -2 }, tags: [] },
-  uneven: { answers: UNANSWERED, tags: ["sourAndBitter"] },
-} satisfies Record<string, Pick<SuggestInput, "answers" | "tags">>;
+  sour: { ...UNANSWERED, balance: -2 },
+  bitter: { ...UNANSWERED, balance: 1 },
+  weak: { ...UNANSWERED, strength: -2 },
+} satisfies Record<string, Answers>;
 type Taste = keyof typeof TASTES;
-const ORDER: Taste[] = ["sour", "bitter", "weak", "uneven"];
+const ORDER: Taste[] = ["sour", "bitter", "weak"];
 
 const clocks = { roasting: null, opened: null };
 
@@ -29,7 +29,8 @@ export function TasteDemo() {
   const [taste, setTaste] = useState<Taste>("sour");
 
   const suggestion = suggest({
-    ...TASTES[taste],
+    answers: TASTES[taste],
+    tags: [],
     shot: { ...SHOT, brewTempC: null, prep: { wdt: true, puckScreen: false }, milkMl: null, milkDrink: false },
     recipe: null,
     setup: { grind: { type: "stepped", min: 0, max: 40, step: 1, coarser: "higher" }, temperature: false, doseRange: { min: 17, max: 19 } },
@@ -41,9 +42,19 @@ export function TasteDemo() {
   return (
     // On a phone it sits on the page, so the values get the full width as they do in the app.
     <section aria-labelledby="demo" className="flex flex-col gap-6 border-t border-line pt-6 sm:rounded-lg sm:border-t-0 sm:bg-surface sm:p-8">
-      <h2 id="demo" className="text-body text-ink-secondary">
-        {t("landing.demo.title")}
-      </h2>
+      <div className="flex flex-col gap-1">
+        <h2 id="demo" className="text-body text-ink">
+          {t("landing.demo.title")}
+        </h2>
+        <p className="text-label text-ink-secondary">
+          {t("landing.demo.explain", {
+            grind: format.number(SHOT.grind),
+            dose: format.number(SHOT.dose, { style: "unit", unit: "gram", unitDisplay: "short" }),
+            yield: format.number(SHOT.yield, { style: "unit", unit: "gram", unitDisplay: "short" }),
+            time: format.number(msToSeconds(SHOT.timeMs), { style: "unit", unit: "second", unitDisplay: "long", maximumFractionDigits: 1 }),
+          })}
+        </p>
+      </div>
       <ShotValues values={SHOT} />
       <div className="flex flex-col gap-3 border-t border-line pt-6">
         <p className="text-body text-ink">{t("landing.demo.question")}</p>

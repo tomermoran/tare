@@ -1160,11 +1160,11 @@
     },
     "demo": {
       "title": "Try it on an example shot",
+      "explain": "Ground at {grind} on the grinder: {dose} of coffee in, {yield} of espresso out, in {time}.",
       "question": "How did it taste?",
-      "sour": "Much too sour",
+      "sour": "Too sour",
       "bitter": "A bit bitter",
-      "weak": "Much too weak",
-      "uneven": "Sour and bitter at once"
+      "weak": "Too weak"
     },
     "moving": {
       "title": "Keep it tasting the way you like",
@@ -1175,9 +1175,9 @@
       "body": "Once you've saved a recipe and measured a few shots, Tare works out how the coffee is changing and adjusts the grind you start from. It shows why, and you can always use your own recipe instead."
     },
     "servicing": {
-      "title": "Service the grinder, re-dial one coffee",
-      "body": "New burrs or a deep clean can shift every setting on the dial. Re-dial one coffee, and Tare offers to move your other recipes by the same amount.",
-      "caption": "After new burrs"
+      "title": "Service the grinder, keep your recipes",
+      "body": "New grinding parts or a deep clean can shift every setting on your grinder. Find the right setting for one coffee again, and Tare offers to move your other recipes by the same amount.",
+      "caption": "After a grinder service"
     },
     "people": {
       "title": "One kitchen, different tastes",
@@ -1193,6 +1193,10 @@
     },
     "compare": {
       "title": "Is Tare right for you?",
+      "feel": {
+        "title": "If you go by feel",
+        "body": "Tare remembers what you did and how it tasted, so you can repeat a good cup. After a disappointing one, it suggests one change, so you don't have to guess."
+      },
       "notebook": {
         "title": "If you keep a notebook",
         "body": "A notebook holds your numbers. Tare also suggests what to try next, and starts your next bag of the same coffee from the recipe that worked."
@@ -1210,8 +1214,8 @@
       "title": "Start with your next shot",
       "equipment": "Add your machine, grinder and basket",
       "bag": "Add the bag of coffee you're using",
-      "shot": "Pull a shot and say how it tasted",
-      "keep": "Your journal belongs to this browser until you link a Google account, which you can do at any time."
+      "shot": "Weigh and time a shot, then say how it tasted",
+      "keep": "Only this browser can open your journal until you link a Google account. Without one, you'd lose it if you change phone or clear this browser."
     }
   }
 }

@@ -27,8 +27,6 @@ export const Tastes: Story = {
     await expect(card).toHaveTextContent(t("suggest.change.grindCoarser", { steps: 1 }));
     await choose(demo.weak);
     await expect(card).toHaveTextContent(t("suggest.change.yield", { from: "38 g", to: "34 g" }));
-    await choose(demo.uneven);
-    await expect(card).toHaveTextContent(t("suggest.change.puckScreen"));
   },
 };
 
