@@ -76,8 +76,5 @@ phone nearby, including someone adding their first bag.
 
 ## Open questions
 
-None block design. Before the plan stage:
-
-- Which AI provider, and where do the eval images come from? Both are in the
-  release plan.
-- What are the daily limits? They depend on the provider's price per scan.
+None. The AI provider and the eval images are decided in the release plan. The
+daily limits are proposed in `plan.md`.
