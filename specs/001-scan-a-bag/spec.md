@@ -31,6 +31,8 @@ phone nearby, including someone adding their first bag.
   to a dead end. Equipment still needs links.
 - Offering the existing coffee when the roaster and name exactly match one the
   household can already see, so buying it again doesn't create a duplicate.
+- One line beside the scan button saying the photo is sent to an AI service and
+  Tare doesn't keep it. There's no separate consent step.
 - An eval with a pass rate against the release's targets, and monitoring that
   records outcomes and counts, never photos or label text.
 
@@ -40,7 +42,7 @@ phone nearby, including someone adding their first bag.
   be entered by hand; a misread date would quietly throw off the freshness clock.
 - Recognising a coffee under a different spelling or language: that's `specs/002-recognise-a-coffee/` (#935).
 - Barcodes, equipment, several bags in one photo, and suggested recipes.
-- Keeping the photo. It's used for the scan and then discarded. **(proposed)**
+- Keeping the photo. It's used for the scan and then discarded.
 
 ## Acceptance at the feature level
 
@@ -69,12 +71,9 @@ phone nearby, including someone adding their first bag.
 
 ## Open questions
 
-1. How is the person told that the photo goes to an outside AI provider?
-   Proposed: one line beside the scan button, with no consent screen.
-2. Is there a limit on scans? Tare needs no sign-in, and each scan costs money.
+1. Is there a limit on scans? Tare needs no sign-in, and each scan costs money.
    Proposed: a daily limit per household and one for the whole app, with typing
    always available. The numbers are set in the plan.
 
 The AI provider and the source of the eval images are open questions in the
-release plan. They're needed before the plan stage, not before design. That plan
-still lists weight as out of the release; it needs updating to match this spec.
+release plan. They're needed before the plan stage, not before design.
