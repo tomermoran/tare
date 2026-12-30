@@ -73,6 +73,7 @@ New:
 
 Changed:
 
+- `src/i18n/messages/en.json`: the app's description, if confirmed.
 - `src/app/api/session/route.ts`: also sets the marker.
 - `docs/qa/first-launch.md` and `docs/qa/google-sign-in.md`: a fresh browser now
   starts at the landing page.
@@ -125,3 +126,8 @@ the product manager runs it on the live site after merging wave 2.
   `/welcome` to two people after wave 1, before wave 2 makes it the front door.
 - **The page goes out of date:** it says nothing about AI today, and must be
   reviewed when bag scanning or taste learning ships.
+
+## Approval
+
+The product manager approved the stories, this plan and the two waves on
+2026-12-30. The app's description (`tasks.md`, wave 1) is still to be confirmed.
