@@ -1189,5 +1189,74 @@
     "failed": "Couldn't leave right now. Nothing has changed.",
     "alone": "You're the only one here, so there's nothing to leave.",
     "done": "You've left. This is your own household now."
+  },
+  "landing": {
+    "metaTitle": "Tare: espresso the way you like it, on your own machine",
+    "metaDescription": "An espresso journal for people who make coffee at home. Log a shot, say how it tasted, and Tare suggests one change to bring the next one closer to your taste.",
+    "start": "Start your journal",
+    "startNote": "Free, in your browser, with no sign-up.",
+    "hero": {
+      "title": "Espresso the way you like it, on your own machine",
+      "body": "Tare is an espresso journal for people who make coffee at home. Log a shot, say how it tasted, and Tare suggests one change to bring the next one closer to your taste."
+    },
+    "demo": {
+      "title": "Try it on an example shot",
+      "explain": "Ground at {grind} on the grinder: {dose} of coffee in, {yield} of espresso out, in {time}.",
+      "question": "How did it taste?",
+      "sour": "Too sour",
+      "bitter": "A bit bitter",
+      "weak": "Too weak"
+    },
+    "moving": {
+      "title": "Keep it tasting the way you like",
+      "body": "How finely you grind, how much coffee you use and how much you let run decide the taste. The right settings move as beans age and when the grinder is serviced, and Tare helps you follow them."
+    },
+    "ageing": {
+      "title": "Beans age, and your grind follows",
+      "body": "Once you've saved a recipe and measured a few shots, Tare works out how the coffee is changing and adjusts the grind you start from. It shows why, and you can always use your own recipe instead."
+    },
+    "servicing": {
+      "title": "Service the grinder, keep your recipes",
+      "body": "New grinding parts or a deep clean can shift every setting on your grinder. Find the right setting for one coffee again, and Tare offers to move your other recipes by the same amount.",
+      "caption": "After a grinder service"
+    },
+    "people": {
+      "title": "One kitchen, different tastes",
+      "body": "Share the machine, the grinder and the beans. Everyone you brew for keeps their own recipes and usual drinks.",
+      "caption": "The same bag, for two people",
+      "you": "You",
+      "other": "Housemate"
+    },
+    "examples": {
+      "washed": "Ethiopia Guji, washed",
+      "natural": "Brazil Cerrado, natural",
+      "blend": "House blend"
+    },
+    "compare": {
+      "title": "Is Tare right for you?",
+      "feel": {
+        "title": "If you go by feel",
+        "body": "Tare remembers what you did and how it tasted, so you can repeat a good cup. After a disappointing one, it suggests one change, so you don't have to guess."
+      },
+      "notebook": {
+        "title": "If you keep a notebook",
+        "body": "A notebook holds your numbers. Tare also suggests what to try next, and starts your next bag of the same coffee from the recipe that worked."
+      },
+      "apps": {
+        "title": "If you use another espresso app",
+        "body": "Many log shots, and some suggest what to change. Tare also keeps your recipes in step when the grinder is serviced, and keeps a separate set for each person you brew for."
+      },
+      "not": {
+        "title": "When to choose something else",
+        "body": "Tare is only for espresso and the drinks made with it. It doesn't connect to Bluetooth scales or draw pressure graphs, so another app will suit you better if you rely on those or mostly brew filter."
+      }
+    },
+    "begin": {
+      "title": "Start with your next shot",
+      "equipment": "Add your machine, grinder and basket",
+      "bag": "Add the bag of coffee you're using",
+      "shot": "Weigh and time a shot, then say how it tasted",
+      "keep": "Only this browser can open your journal until you link a Google account. Without one, you'd lose it if you change phone or clear this browser."
+    }
   }
 }
