@@ -24,11 +24,22 @@ matching of duplicates (#40); scanning equipment; community starting recipes.
 
 **Depends on:**
 
-- The choice of first AI feature in the [roadmap](../roadmap.md).
 - An account and API key with the chosen AI provider, for the app and for CI.
 - The three open phase 1 device checks (#859, #879, #890).
 
+## Decided
+
+- A scanned coffee can be saved without web links, and so can a new roaster on
+  the same scan. A link is one identifier among others: it helps avoid
+  duplicates and identify the canonical product, but isn't required.
+
 ## Assumptions
+
+- Without a link, the roaster and coffee names are what catch a duplicate: the
+  user is offered a matching coffee before a new one is created.
+- A coffee saved without a link follows the existing rule for household
+  additions: visible only to that household until verified.
+- Coffees typed by hand and equipment still need a link.
 
 - Matching uses the existing catalog search on names and aliases, and the user
   confirms it. The scanning epic (#35) leaves the method open.
@@ -39,21 +50,16 @@ matching of duplicates (#40); scanning equipment; community starting recipes.
 
 ## Open questions
 
-1. **Can a scanned coffee be saved without web links?** Today a new coffee
-   needs a product page link, and a new roaster needs one too. The starter
-   catalog has two coffees, so most first scans would end in finding links by
-   hand. Recommended: make links optional for scanned coffees, which stay
-   private to the household. This changes a rule in the spec (S-02).
-2. **Should the scan also read the weight and dates?** Weight is the one
+1. **Should the scan also read the weight and dates?** Weight is the one
    required detail of the bag itself, and the roast date drives the freshness
    clock, but the epic leaves both out. Recommended: keep them out at first and
    add them if the eval shows labels are read reliably.
-3. **Which AI provider?** The spec names Gemini Flash without a version.
+2. **Which AI provider?** The spec names Gemini Flash without a version.
    Recommended: start there, on the paid tier, because Google's
    [pricing page](https://aistudio.google.com/docs/pricing) says free-tier
    content is used to improve its products (checked 2026-12-30). Confirm the
    model by running the eval.
-4. **Where do the eval images come from?** The repository is public and the
+3. **Where do the eval images come from?** The repository is public and the
    process bars real photos from it. Recommended: made-up labels in the
    repository for CI, plus a private set of real bags checked before release.
 
