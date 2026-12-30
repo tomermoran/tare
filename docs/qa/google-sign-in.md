@@ -37,7 +37,7 @@ your own Tare browser or Google account.
       Brew says "Switched to your Tare history." and the machine from check
       1 is in Setup.
 - [ ] **7. iPhone, fresh tab with its own history.** Add a machine, then
-      link G1 from Profile. It warns that switching leaves this phone's shots behind. Cancel:
+      link G1 from Profile. It warns that switching leaves this device's shots behind. Cancel:
       the machine is still there and Profile is not linked.
 
 ## Join a household (#859)
