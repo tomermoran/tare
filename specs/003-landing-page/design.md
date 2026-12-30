@@ -20,7 +20,7 @@ the page at `/` and `/welcome` belongs to the build.
 ## First-use check
 
 Run on the approved screens with a stand-in for flow's agent: `first-use.md`. No
-blockers. The changes it suggests are waiting for the product manager's decision.
+blockers. The product manager agreed to six of its changes (round 3).
 
 ## Review log
 
@@ -41,3 +41,18 @@ blockers. The changes it suggests are waiting for the product manager's decision
 - **Feedback:** none; the product manager approved the desktop and phone screens.
 - **Changed:** nothing.
 - **Spec changes:** none.
+
+### 2026-12-30, round 3
+
+- **Feedback:** make the six wording changes proposed after the first-use check.
+- **Changed:**
+  - The example no longer offers "Sour and bitter at once", whose answer named a
+    puck screen. With three tastes left, shorter labels keep them on one row.
+  - A line explains the example's numbers.
+  - The last step says to weigh and time the shot.
+  - "Is Tare right for you?" starts with people who go by feel.
+  - The grinder section no longer says "burrs" or "re-dial".
+  - The note on linking Google says what could be lost without it.
+- **Spec changes:** none.
+
+Awaiting approval of the updated screens.
