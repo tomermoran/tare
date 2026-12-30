@@ -11,6 +11,9 @@ Tare, and a portfolio visitor who may not make espresso at all.
 
 ## Main message
 
+**Headline:** "Espresso the way you like it, on your own machine" (chosen by the
+product manager).
+
 Tare helps you get the best espresso for your taste, with the equipment you
 have. The headline says this first, and says it positively: what you gain, not
 what goes wrong. Suggesting what to change after a shot is how Tare does it, so
@@ -44,7 +47,6 @@ it comes after the headline.
   change shown is the one the app would suggest.
 - Given an invitation link, when it's opened by a new visitor, then the
   invitation shows as before, not the landing page.
-
 - Given a first-time visitor, when they read only the headline and the line under
   it, then they know that Tare is an espresso journal and that it works towards
   their taste on their own equipment.
@@ -73,8 +75,5 @@ seven do the first, and Degas, Brewmie and Espresso Metrix mention the second.
 
 ## Open questions
 
-- Which headline? Options that fit the main message: "Your best espresso, from
-  the equipment you own"; "Espresso the way you like it, on your own machine";
-  "Get the best from your beans, your machine and your taste".
 - The app's own description still says it "learns your palate", which is planned
   for release 2. The landing page doesn't repeat it. Should the app's change too?
