@@ -19,7 +19,8 @@ the page at `/` and `/welcome` belongs to the build.
 
 ## First-use check
 
-Not run: the browser tool it needs wasn't connected where this was built.
+Run on the approved screens with a stand-in for flow's agent: `first-use.md`. No
+blockers. The changes it suggests are waiting for the product manager's decision.
 
 ## Review log
 
