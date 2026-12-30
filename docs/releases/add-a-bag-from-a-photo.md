@@ -35,6 +35,11 @@ matching of duplicates (#40); scanning equipment; community starting recipes.
   grinders and baskets still need one.
 - The scan also reads the bag's weight when it's printed, because it's the one
   bag detail Tare requires. Dates are still entered by hand.
+- The AI provider is Google's Gemini Flash on the paid tier
+  (`docs/adr/0001-read-bag-labels-with-gemini-flash.md`).
+- The eval uses 30 made-up labels in the repository, run in CI, plus photos of
+  about ten real bags that the product manager keeps private and checks before
+  release.
 
 ## Assumptions
 
@@ -48,17 +53,6 @@ matching of duplicates (#40); scanning equipment; community starting recipes.
   has Hebrew names. The eval includes both.
 - Photos are used for the scan and then discarded. The spec has no place to
   store them.
-
-## Open questions
-
-1. **Which AI provider?** The spec names Gemini Flash without a version.
-   Recommended: start there, on the paid tier, because Google's
-   [pricing page](https://aistudio.google.com/docs/pricing) says free-tier
-   content is used to improve its products (checked 2026-12-30). Confirm the
-   model by running the eval.
-2. **Where do the eval images come from?** The repository is public and the
-   process bars real photos from it. Recommended: made-up labels in the
-   repository for CI, plus a private set of real bags checked before release.
 
 ## Outcome
 
