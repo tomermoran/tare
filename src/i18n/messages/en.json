@@ -174,7 +174,8 @@
       "logShot": "Log your first shot",
       "shotHint": "Pull it as you normally would, then note what you measured.",
       "done": "Done",
-      "haveAccount": "Already use Tare? Sign in with Google"
+      "haveAccount": "Already use Tare? Sign in with Google",
+      "signInFailed": "Couldn't sign in right now. Nothing has changed."
     },
     "interimTitle": "Nothing to brew yet",
     "interim": "Once your setup and a bag of coffee are in, your next shot starts here.",
