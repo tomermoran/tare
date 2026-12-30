@@ -3,9 +3,6 @@
 Release: 1, Add a bag from a photo (`docs/releases/add-a-bag-from-a-photo.md`).
 Issue: #934.
 
-Draft. Lines marked **(proposed)** are recommendations the product manager
-hasn't confirmed yet.
-
 **Problem.** Adding a coffee that isn't in the catalog means typing its
 roaster, name, roast level and tasting notes, and finding web links for it. The
 catalog starts with two coffees, so nearly every new bag needs this. It comes
@@ -22,17 +19,18 @@ phone nearby, including someone adding their first bag.
 - Reading the bag's weight, when it's printed.
 - One photo, with an optional second for details on the other side.
 - Labels in English and Hebrew. Names are kept as printed, not translated.
-  **(proposed)**
 - Checking and correcting everything on one screen, then saving the coffee and
   the bag together.
 - Saving without web links. A scanned coffee stays private to the household
-  until it's verified, like other additions. **(privacy proposed)**
+  until it's verified, like other additions.
 - Making links optional for coffees typed by hand, so a failed scan never leads
   to a dead end. Equipment still needs links.
 - Offering the existing coffee when the roaster and name exactly match one the
   household can already see, so buying it again doesn't create a duplicate.
 - One line beside the scan button saying the photo is sent to an AI service and
   Tare doesn't keep it. There's no separate consent step.
+- Scanning without a sign-in, up to a daily limit per household and one for the
+  whole app, because each scan costs money. Past either, people type instead.
 - An eval with a pass rate against the release's targets, and monitoring that
   records outcomes and counts, never photos or label text.
 
@@ -57,23 +55,29 @@ phone nearby, including someone adding their first bag.
   using it keeps its recipes and history.
 - Given the roaster, coffee name or weight is empty, when the person saves, then
   Tare asks for that field and keeps everything else.
-- Given no camera, or a scan that fails, finds no label or takes too long, when
-  that happens, then the person can choose another photo or type the details, and
-  keeps anything they had already entered.
+- Given no camera, a daily limit reached, or a scan that fails, finds no label or
+  takes too long, when that happens, then Tare says so, the person can type the
+  details instead, and anything they had already entered is kept.
 
 ## Screens to design
 
 - Add a bag: with scanning as the first choice and typing still available.
 - Scanning: in progress, taking longer than usual, failed, no label found,
-  offline, scanning unavailable.
+  offline, camera refused, daily limit reached.
 - Check the details: everything read, some fields empty, required field missing,
   second photo added, coffee already in Tare, saving, save failed.
 
+## Assumptions
+
+- Hebrew labels count as well as English, because the starter catalog already
+  has Hebrew names.
+- A scanned coffee stays private until verified, because every household
+  addition does today.
+
 ## Open questions
 
-1. Is there a limit on scans? Tare needs no sign-in, and each scan costs money.
-   Proposed: a daily limit per household and one for the whole app, with typing
-   always available. The numbers are set in the plan.
+None block design. Before the plan stage:
 
-The AI provider and the source of the eval images are open questions in the
-release plan. They're needed before the plan stage, not before design.
+- Which AI provider, and where do the eval images come from? Both are in the
+  release plan.
+- What are the daily limits? They depend on the provider's price per scan.
