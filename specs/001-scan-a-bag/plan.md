@@ -51,7 +51,7 @@ cancelling there returns to the details as they were.
 Previews and local copies keep working. To turn scanning off, remove the key in
 Vercel and redeploy.
 
-## Daily limits and cost (proposed)
+## Daily limits and cost
 
 | Limit | Value | Why |
 | --- | --- | --- |
@@ -167,8 +167,8 @@ Changed:
 - `src/app/(task)/beans/add/page.tsx` and `AddBagFlow`: start on scanning unless a
   coffee is chosen, a draft is resumed or scanning is off.
 - `src/server/observe.ts`: a `scan.outcome` line with counts and outcomes only.
-- `CLAUDE.md`: the new commands. Its "no AI features yet" rule is lifted for bag
-  scanning in the planning pull request, once the plan is approved.
+- `CLAUDE.md`: the new commands. Its "no AI features yet" rule is already lifted for
+  bag scanning.
 - `src/server/README.md` and `docs/spec.md` ("Server Actions for writes"): the new
   route.
 - `DEPLOYMENT.md`, `.env.example` and `.flow/config.json`: the key and the eval.
@@ -224,23 +224,21 @@ didn't run at the design stage runs on wave 4's build.
 - **The Interactions API is newer than the older one it replaces:** only
   `readLabel` depends on it.
 
-## For approval
+## Decided with the plan
 
-- **Mentioning Google's 55 days.** The approved line says "Your photo is sent to an
-  AI service to be read. Tare doesn't keep it." That's true, but Google keeps it
-  for up to 55 days to check for misuse. Recommended: "Your photo is sent to Google's
-  AI to be read. Tare doesn't keep it. Google may keep it for up to 55 days to check
-  for misuse."
-- **Declining a match.** The spec says Tare offers a matching coffee, not what
-  happens if the person saves anyway. The stories add theirs separately, after
-  this line: "Not the same coffee? Save again to add yours separately."
-- **Wording for optional links.** "Product page link (optional)" and "Roaster's
-  website (optional)", with "That doesn't look like a link. Fix it or leave it
-  empty." for a bad one.
-- **A file that can't be opened.** A new state of "Couldn't read the photo", without
-  "Try again": "Tare can't open this file. Use another photo."
-- **Hebrew.** Its scores are shown separately but don't fail the check alone.
-  Recommended: see the first results before giving it a target of its own.
-- **Lifting the "no AI features yet" rule** in `CLAUDE.md`, for bag scanning only.
-- **Adults only.** Google doesn't allow apps likely to be used by under-18s. Tare is
-  aimed at adults and has no age check; the plan adds none.
+Approved by the product manager on 2026-12-30.
+
+- **The privacy note names Google's 55 days:** "Your photo is sent to Google's AI to
+  be read. Tare doesn't keep it. Google may keep it for up to 55 days to check for
+  misuse."
+- **Declining a match** adds the person's coffee separately, after this line: "Not the
+  same coffee? Save again to add yours separately."
+- **Optional links** read "Product page link (optional)" and "Roaster's website
+  (optional)", with "That doesn't look like a link. Fix it or leave it empty." for a
+  bad one.
+- **A file that can't be opened** shows "Couldn't read the photo" without "Try again":
+  "Tare can't open this file. Use another photo."
+- **Hebrew scores** are shown separately and don't fail the check alone. Whether
+  Hebrew needs its own target is decided after the first results.
+- **Adults only:** Google doesn't allow apps likely to be used by under-18s. Tare is
+  aimed at adults, and no age check is added.

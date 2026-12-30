@@ -31,5 +31,5 @@ Nothing changes for users until wave 4.
 
 Needs the app's key in Vercel before merging.
 
-- [ ] Open "Add a bag" on scanning, connected to the real scan and save (S2 to S6, S8). Done when: tests show it opens on scanning, on today's form for a known coffee, a resumed draft or no key, and on the limit message when none are left; a browser run from photo to saved bag passes with a stand-in for Gemini; saving records the scan and returns to the shot being logged; the privacy line has the approved wording; the first-use check has run on this build and its findings are in the pull request.
+- [ ] Open "Add a bag" on scanning, connected to the real scan and save (S2 to S6, S8). Done when: tests show it opens on scanning, on today's form for a known coffee, a resumed draft or no key, and on the limit message when none are left; a browser run from photo to saved bag passes with a stand-in for Gemini; saving records the scan and returns to the shot being logged; the first-use check has run on this build and its findings are in the pull request.
 - [ ] Write the real-device checklist in `docs/qa/bag-scanning.md` (S2, S6). Done when: it covers the camera, a photo from the device, HEIC, a refused camera, offline and one Hebrew bag, on a phone or tablet and a computer.
