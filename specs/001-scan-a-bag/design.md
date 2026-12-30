@@ -40,11 +40,13 @@ on a wide screen, so desktop has one story per screen.
 
 ## States added while planning
 
-For approval with the plan; built in wave 3.
+Approved with the plan; built in wave 3.
 
 - Reading the label, file can't be opened: like ReadingFailed, without "Try again".
 - Check the details, coffee offered on saving: like CheckAlreadyInTare, scrolled
   into view, saying that saving again adds a separate coffee.
+
+The note under the scan buttons now also names Google and its 55 days.
 
 ## First-use check
 

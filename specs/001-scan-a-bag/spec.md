@@ -27,8 +27,8 @@ phone nearby, including someone adding their first bag.
   to a dead end. Equipment still needs links.
 - Offering the existing coffee when the roaster and name exactly match one the
   household can already see, so buying it again doesn't create a duplicate.
-- One line beside the scan button saying the photo is sent to an AI service and
-  Tare doesn't keep it. There's no separate consent step.
+- A short note beside the scan button saying the photo is sent to Google's AI,
+  Tare doesn't keep it, and Google may for up to 55 days to check for misuse. There's no separate consent step.
 - Scanning without a sign-in, up to a daily limit per household and one for the
   whole app, because each scan costs money. Past either, people type instead.
 - An eval with a pass rate against the release's targets, and monitoring that
@@ -77,4 +77,4 @@ phone nearby, including someone adding their first bag.
 ## Open questions
 
 None. The AI provider and the eval images are decided in the release plan. The
-daily limits are proposed in `plan.md`.
+daily limits are in `plan.md`.

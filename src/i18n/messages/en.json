@@ -688,7 +688,7 @@
     "intro": "Tare reads the label from a photo and fills in what it can. You check it before anything is saved.",
     "takePhoto": "Take a photo",
     "choosePhoto": "Choose a photo",
-    "privacy": "Your photo is sent to an AI service to be read. Tare doesn't keep it.",
+    "privacy": "Your photo is sent to Google's AI to be read. Tare doesn't keep it. Google may keep it for up to 55 days to check for misuse.",
     "orType": "No label to scan, or bought this coffee before?",
     "type": "Enter it yourself",
     "typeInstead": "Enter it yourself instead",
