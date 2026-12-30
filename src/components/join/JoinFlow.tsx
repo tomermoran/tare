@@ -69,17 +69,20 @@ export function JoinFlow({ token, view: initial, name = "" }: { token: string; v
 
   const signIn = async () => {
     setView({ ...landing, busy: true });
-    const { prefersRedirect } = await import("@/lib/firebase/google");
     const { signInForJoining } = await import("@/lib/firebase/googleJoin");
-    if (prefersRedirect()) {
-      try {
-        sessionStorage.setItem(REDIRECT_FLAG, token);
-      } catch {
-        // Without storage the return can't finish; the person can try again.
-      }
+    // Set for every browser: a blocked pop-up becomes a redirect, and the page leaves without returning here.
+    try {
+      sessionStorage.setItem(REDIRECT_FLAG, token);
+    } catch {
+      // Without storage a redirect's return can't finish; the person can try again.
     }
     const result = await signInForJoining();
     if (result.kind === "redirecting") return;
+    try {
+      sessionStorage.removeItem(REDIRECT_FLAG);
+    } catch {
+      // No storage: nothing was set.
+    }
     if (result.kind === "cancelled") return setView(landing);
     if (result.kind === "failed") return setView({ ...landing, failure: t("join.failed") });
     await afterSignIn();

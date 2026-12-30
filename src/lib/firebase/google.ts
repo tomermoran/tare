@@ -51,8 +51,17 @@ export function resultOf(error: unknown): LinkResult {
     const credential = GoogleAuthProvider.credentialFromError(error as Parameters<typeof GoogleAuthProvider.credentialFromError>[0]);
     if (credential) return { kind: "accountTaken", credential };
   }
+  // The person only sees "couldn't"; the code is what tells one cause from another.
+  console.error("Google sign-in failed:", code || error);
   return { kind: "failed" };
 }
+
+/**
+ * The browser refused to open Google's window. Safari does when Firebase is
+ * still loading at the click, as on Brew's first visit: by the time the window
+ * would open, it no longer counts as the person's own click.
+ */
+export const isPopupBlocked = (error: unknown) => codeOf(error) === "auth/popup-blocked";
 
 /**
  * iOS Safari is unreliable with pop-ups, so it redirects instead. Every
@@ -70,7 +79,13 @@ export async function linkGoogle(options: { redirect?: boolean } = {}): Promise<
       await linkWithRedirect(user, provider());
       return { kind: "redirecting" };
     }
-    await linkWithPopup(user, provider());
+    try {
+      await linkWithPopup(user, provider());
+    } catch (error) {
+      if (!isPopupBlocked(error)) throw error;
+      await linkWithRedirect(user, provider());
+      return { kind: "redirecting" };
+    }
     return { kind: "linked" };
   } catch (error) {
     return resultOf(error);

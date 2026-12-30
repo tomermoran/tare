@@ -77,6 +77,24 @@ describe("linkGoogle", () => {
   });
 });
 
+describe("a blocked pop-up", () => {
+  it("redirects instead of failing", async () => {
+    fa.linkWithPopup.mockRejectedValue(failWith("auth/popup-blocked"));
+    fa.linkWithRedirect.mockResolvedValue(undefined);
+    expect(await linkGoogle({ redirect: false })).toEqual({ kind: "redirecting" });
+    expect(fa.linkWithRedirect).toHaveBeenCalledWith(user, expect.anything());
+  });
+
+  it("fails when the redirect can't start either", async () => {
+    fa.linkWithPopup.mockRejectedValue(failWith("auth/popup-blocked"));
+    fa.linkWithRedirect.mockRejectedValue(failWith("auth/unauthorized-domain"));
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(await linkGoogle({ redirect: false })).toEqual({ kind: "failed" });
+    expect(log).toHaveBeenCalledWith(expect.any(String), "auth/unauthorized-domain");
+    log.mockRestore();
+  });
+});
+
 describe("prefersRedirect", () => {
   it("is true on iPhone and an iPad that reports a Mac, false on a desktop", () => {
     expect(prefersRedirect({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)", maxTouchPoints: 5 })).toBe(true);
