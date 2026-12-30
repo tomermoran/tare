@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button/Button";
 import { ChipGroup } from "@/components/ui/ChipGroup/ChipGroup";
 import { Icon } from "@/components/ui/Icon/Icon";
@@ -60,6 +61,7 @@ export function BagAddScreen({
   labels,
   coffee,
   onChooseCoffee,
+  coffeeFields,
   fields,
   onChange,
   otherDatesOpen,
@@ -77,6 +79,8 @@ export function BagAddScreen({
   /** The chosen coffee; null before picking. */
   coffee: { name: string; roaster: string } | null;
   onChooseCoffee: () => void;
+  /** Replaces the coffee picker, e.g. with what a scan read (SCR-BAG-SCAN). */
+  coffeeFields?: ReactNode;
   fields: BagFields;
   onChange: (patch: Partial<BagFields>) => void;
   otherDatesOpen: boolean;
@@ -113,31 +117,33 @@ export function BagAddScreen({
         }
       />
 
-      <section aria-labelledby="bag-coffee" className="flex flex-col gap-2">
-        <h2 id="bag-coffee" className="text-label text-ink-secondary">
-          {labels.coffee}
-        </h2>
-        {coffee ? (
-          <div className="flex items-start justify-between gap-4 border-b border-line pb-3">
-            <div className="flex min-w-0 flex-col">
-              <p className="text-body text-ink">{coffee.name}</p>
-              <p className="text-label text-ink-secondary">{coffee.roaster}</p>
+      {coffeeFields ?? (
+        <section aria-labelledby="bag-coffee" className="flex flex-col gap-2">
+          <h2 id="bag-coffee" className="text-label text-ink-secondary">
+            {labels.coffee}
+          </h2>
+          {coffee ? (
+            <div className="flex items-start justify-between gap-4 border-b border-line pb-3">
+              <div className="flex min-w-0 flex-col">
+                <p className="text-body text-ink">{coffee.name}</p>
+                <p className="text-label text-ink-secondary">{coffee.roaster}</p>
+              </div>
+              <Button variant="ghost" size="sm" onClick={onChooseCoffee}>
+                {labels.change}
+              </Button>
             </div>
-            <Button variant="ghost" size="sm" onClick={onChooseCoffee}>
-              {labels.change}
+          ) : (
+            <Button onClick={onChooseCoffee} className="self-start">
+              {labels.chooseCoffee}
             </Button>
-          </div>
-        ) : (
-          <Button onClick={onChooseCoffee} className="self-start">
-            {labels.chooseCoffee}
-          </Button>
-        )}
-        {coffeeMissing && !coffee && (
-          <p role="alert" className="text-label text-ink">
-            {labels.coffeeMissing}
-          </p>
-        )}
-      </section>
+          )}
+          {coffeeMissing && !coffee && (
+            <p role="alert" className="text-label text-ink">
+              {labels.coffeeMissing}
+            </p>
+          )}
+        </section>
+      )}
 
       <div className="flex flex-col gap-3">
         {/* Visible label; the group carries the same accessible name. */}

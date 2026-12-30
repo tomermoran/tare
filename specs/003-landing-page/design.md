@@ -1,6 +1,6 @@
 # Design: Landing page
 
-Spec: `spec.md`. Design pull request: #952, which replaces #942.
+Spec: `spec.md`. Design pull request: #942. Plan pull request: #952.
 
 ## Screens
 
