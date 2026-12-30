@@ -76,6 +76,17 @@ describe("signInForJoining", () => {
     expect(await signInForJoining({ redirect: false })).toEqual({ kind: "failed" });
   });
 
+  it("redirects when the pop-up is blocked, linked or not", async () => {
+    fa.linkWithPopup.mockRejectedValue(failWith("auth/popup-blocked"));
+    expect(await signInForJoining({ redirect: false })).toEqual({ kind: "redirecting" });
+    expect(fa.linkWithRedirect).toHaveBeenCalled();
+    auth.currentUser = google;
+    fa.signInWithPopup.mockRejectedValue(failWith("auth/popup-blocked"));
+    expect(await signInForJoining({ redirect: false })).toEqual({ kind: "redirecting" });
+    expect(fa.signInWithRedirect).toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("redirects on iOS, and finishes on return", async () => {
     expect(await signInForJoining({ redirect: true })).toEqual({ kind: "redirecting" });
     expect(fa.linkWithRedirect).toHaveBeenCalled();
