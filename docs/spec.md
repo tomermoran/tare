@@ -37,7 +37,7 @@ Agreed while reviewing the schema in S-08, which already reflects them.
 - **The network needs the person's own consent.** A persona's shots reach the Cold Start network only when the persona is claimed by a user who opted in. Logging for someone without their own login never shares their data.
 
 - **Accounts use Firebase from day one, with no sign-in screen in the MVP.** Firebase anonymous sign-in gives each device an account; the user record stores its Firebase ID. When Google sign-in arrives, Firebase links it to the same account, so no data moves.
-- **A shared catalog: makers and models, roasters and beans.** Hardware is a maker (with its ID) and a model (with its ID); coffee is a roaster and a bean. The catalog starts from a curated seed list. If something is missing, a household can add it, with a link to the product page; user additions start unverified. A coffee added from a bag scan can be saved without links, and so can its roaster: a link is one identifier among others, there to avoid duplicates and to help identify the canonical product. Modeled on Untappd: duplicates are merged into a surviving entry, never deleted, and anything that referenced the duplicate follows the merge. Every merge is logged.
+- **A shared catalog: makers and models, roasters and beans.** Hardware is a maker (with its ID) and a model (with its ID); coffee is a roaster and a bean. The catalog starts from a curated seed list. If something is missing, a household can add it, with a link to the product page; user additions start unverified. For coffee and roasters the link is optional, whether scanned or typed by hand; equipment needs one. A link is one identifier among others, there to avoid duplicates and to help identify the canonical product. Modeled on Untappd: duplicates are merged into a surviving entry, never deleted, and anything that referenced the duplicate follows the merge. Every merge is logged.
 - **URLs and names are evidence, not identity.** The same product is often sold under regional names and pages (Sage in the UK, Breville in the US), so each catalog entry can have many URLs (one per market) and many aliases. The MVP flags exact matches on a normalised URL. Later, an LLM suggests likely duplicates with a confidence and a reason, and a person or a reviewed rule always confirms the merge. That matcher ships with evals: known duplicates, and look-alikes that must not merge.
 - **Drink types are a starter list each household can edit.** New households get Espresso, Ristretto, Lungo, Americano, Cortado, Flat white, Cappuccino, Latte and Macchiato, and can rename, hide or add. Sugar or syrup isn't a drink type. A pinned recipe remembers whether the drink is sweetened (yes or no, no amount), and a shot logged from that recipe starts ticked; the shot still records what was actually done. Sweetened is never part of a recipe's identity.
 - **The default persona has no stored name.** Until renamed, it shows a translated role label (e.g. "Me"), so no personal data is needed to start.
@@ -94,7 +94,7 @@ The system is built on a highly structured, real-world physical hierarchy to all
 - **Setups (Hardware Groups):** Instead of selecting individual machines daily, hardware is grouped. (e.g., an espresso setup = machine + grinder + basket.) A setup is a fixed combination: changing any of its parts makes a different setup, and recipes belong to one setup. Puck prep (WDT, puck screen) is recorded per shot as checkboxes. Each part is a unit the household owns, pointing to a canonical model that declares what it can control (e.g. a machine's temperature: none, steps or exact; a grinder's scale and which direction is coarser). Only parts that change the recipe belong in a setup.
 - **Beans (Batches and Portions):** Separates the Canonical Bean (the global product) from the User Batch (the bag as bought: roast date, lot, weight). A batch holds one or more Portions, the physical containers on the counter or in the freezer, so a 1 kg bag split into a fresh and a frozen half stays one batch.
 - **Drink Type:** The target output, from a starter list each household can edit (Espresso, Cortado, Flat white, Cappuccino, Latte and more). Additives like sugar aren't drink types: a pinned recipe remembers whether the drink is sweetened (yes or no, no amount), shots from it start ticked, and each shot records what was actually done.
-- **The Catalog:** Shared, canonical lists of hardware (maker, then model) and coffee (roaster, then bean). Households can add missing entries with a product link (optional for a scanned coffee and its roaster); duplicates are merged, never deleted.
+- **The Catalog:** Shared, canonical lists of hardware (maker, then model) and coffee (roaster, then bean). Households can add missing entries with a product link (optional for coffee and roasters); duplicates are merged, never deleted.
 - **The Pinned Recipe:** The exact extraction parameters locked in at the intersection of a Persona, Setup, Drink Type, and Canonical Bean. A recipe can optionally be pinned for one specific Batch, overriding the bean's default for that bag. Day-to-day drift (bean age, the batch's own character, setup maintenance) is calculated from logged shots on top of the pinned recipe, not stored.
 - **Maintenance Events:** Dated work on one owned unit (new burrs, cleaning, re-zero, repair). For a grinder, each event starts a new grind period; shots on either side are not directly comparable.
 
@@ -145,7 +145,7 @@ import { sqliteTable, text, integer, real, primaryKey, uniqueIndex, type AnySQLi
 // --- CANONICAL CATALOG ---
 // Two shared catalogs, each a parent and a product: hardware makers -> hardware models,
 // and roasters -> beans. Every catalog row follows the same rules:
-// - source: 'seed' (curated list) or 'user' (added by a household; needs a product URL, except for a scanned coffee and its roaster)
+// - source: 'seed' (curated list) or 'user' (added by a household; hardware needs a product URL, coffee and roasters don't)
 // - status: 'verified' or 'unverified' (user additions start unverified until reviewed)
 // - mergedIntoId: duplicates are merged, never deleted. Anything that references a
 //   merged row follows the pointer to the surviving one (the system override).
@@ -531,7 +531,8 @@ Schema:
   "roaster": "string",
   "name": "string",
   "roastLevel": "string | null",
-  "tastingNotes": ["string"]
+  "tastingNotes": ["string"],
+  "bagWeight": "number | null" // Grams, as printed on the bag
 }
 ```
 
