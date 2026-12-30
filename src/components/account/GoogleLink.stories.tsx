@@ -92,6 +92,19 @@ export const Cancelled: Story = {
   },
 };
 
+/** iPhone: left for Google, then Back. The page returns as it was left, and can link again (AC 3). */
+export const BackFromGoogle: Story = {
+  args: { result: { kind: "redirecting" } },
+  play: async ({ canvasElement }) => {
+    await link(canvasElement);
+    const button = within(canvasElement).getByRole("button", { name: profile.linkGoogle });
+    await waitFor(() => expect(button).toBeDisabled());
+    window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    await waitFor(() => expect(button).toBeEnabled());
+    await expect(within(canvasElement).queryByRole("alert")).toBeNull();
+  },
+};
+
 /** Failed or offline: nothing has changed, and it can be tried again (AC 4). */
 export const Failed: Story = {
   args: { result: { kind: "failed" } },

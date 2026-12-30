@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AuthCredential } from "firebase/auth";
 import type { LinkResult } from "@/lib/firebase/google";
+import { onPageRestored } from "@/lib/onPageRestored";
 
 /*
  * The link-or-switch flow (EPIC-05-03), shared by Profile's Account section,
@@ -80,6 +81,9 @@ export function useGoogleLink(deps: GoogleLinkDeps, on: { linked: () => void; sw
   useEffect(() => {
     void latest.current.deps.completeRedirect().then(handle);
   }, [handle]);
+
+  // Back from Google without choosing: not linking any more, no message (AC 3).
+  useEffect(() => onPageRestored(() => setStatus("idle")), []);
 
   const start = useCallback(async () => {
     setStatus("linking");

@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { firebaseAuthRewrites } from "./src/lib/firebase/authProxy";
 
 const withNextIntl = createNextIntlPlugin();
 
@@ -19,6 +20,11 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+  // Firebase's sign-in helpers on our own origin, so Google sign-in by
+  // redirect works on iPhone.
+  async rewrites() {
+    return firebaseAuthRewrites(process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID);
   },
   partialPrefetching: true,
   turbopack: {
