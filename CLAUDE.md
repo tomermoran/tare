@@ -11,8 +11,9 @@ gives drift-aware dial-in advice. Portfolio prototype. Product spec:
 - **Phase 0, foundations (done):** project setup and the design system
   (tokens, Button, Card, Input, NumberWheel).
 - **Phase 1 (current):** a basic app for logging shots and managing recipes,
-  setups and beans. **No AI features yet**: no LLM calls, bag
-  scanning, Diagnostic Coach or network cold-start.
+  setups and beans. **One AI feature so far:** bag scanning, being built from
+  `specs/001-scan-a-bag/`. No other LLM calls, Diagnostic Coach or network
+  cold-start yet.
 - **Later:** AI features, each shipped with evals and observability.
 
 Built so far in phase 1:
