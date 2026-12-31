@@ -19,6 +19,7 @@ import { Icon } from "../Icon/Icon";
  * <dialog>, so the page behind is inert. Tab wraps inside the sheet,
  * Escape, the scrim and a swipe down all close it, and focus goes back to
  * whatever opened it. Under reduced motion it appears without sliding.
+ * It is as tall as its content, between 16rem and 85% of the screen.
  */
 
 const FOCUSABLE =
@@ -133,7 +134,7 @@ export function Sheet({
       onKeyDown={onKeyDown}
       style={drag ? { transform: `translateY(${drag}px)` } : undefined}
       className={cx(
-        "m-0 mt-auto flex max-h-[85dvh] w-full max-w-full flex-col p-0",
+        "m-0 mt-auto flex max-h-[85dvh] min-h-[min(16rem,85dvh)] w-full max-w-full flex-col p-0",
         "rounded-t-lg border-t border-line bg-paper text-ink",
         "sm:m-auto sm:max-w-md sm:rounded-lg sm:border",
         "[&:not([open])]:hidden",
@@ -164,7 +165,8 @@ export function Sheet({
           </button>
         </div>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-4 text-body">{children}</div>
+      {/* flex-auto, not flex-1: Safari sizes the dialog from a zero basis and leaves the content a sliver. */}
+      <div className="min-h-0 flex-auto overflow-y-auto px-6 pb-4 text-body">{children}</div>
       {footer && (
         <div className="flex shrink-0 flex-col gap-2 border-t border-line px-6 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           {footer}

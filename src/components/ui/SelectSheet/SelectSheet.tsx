@@ -8,7 +8,8 @@ import { Sheet } from "../Sheet/Sheet";
  * SH-SELECT: one choice from a short list, in a Sheet. Each option is a
  * ListRow with an optional overline marker ("usual", "frozen") and a
  * secondary line; the chosen one has a check and is announced as current.
- * An optional last row leads elsewhere (add a bag, change a part).
+ * An optional last row leads elsewhere (add a bag, change a part); it is
+ * pinned under the list, so a long list never hides it.
  * Choosing closes nothing by itself: the caller decides.
  */
 
@@ -42,7 +43,24 @@ export function SelectSheet({
   footerRow?: { label: string; icon?: IconName; onClick: () => void };
 }) {
   return (
-    <Sheet open={open} onClose={onClose} title={title} closeLabel={closeLabel}>
+    <Sheet
+      open={open}
+      onClose={onClose}
+      title={title}
+      closeLabel={closeLabel}
+      footer={
+        footerRow && (
+          <button
+            type="button"
+            onClick={footerRow.onClick}
+            className="-my-2 flex w-full items-center justify-between gap-3 py-2.5 text-start text-body text-ink transition-colors hover:bg-surface"
+          >
+            {footerRow.label}
+            <Icon name={footerRow.icon ?? "plus"} />
+          </button>
+        )
+      }
+    >
       <ul>
         {options.map((o) => (
           <li key={o.id}>
@@ -60,15 +78,6 @@ export function SelectSheet({
             />
           </li>
         ))}
-        {footerRow && (
-          <li>
-            <ListRow
-              primary={footerRow.label}
-              onClick={footerRow.onClick}
-              end={<Icon name={footerRow.icon ?? "plus"} className="mt-0.5" />}
-            />
-          </li>
-        )}
       </ul>
     </Sheet>
   );
