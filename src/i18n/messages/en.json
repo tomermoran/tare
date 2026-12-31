@@ -2,7 +2,7 @@
   "app": {
     "name": "Tare",
     "wordmark": "tare",
-    "tagline": "An espresso journal that learns your palate."
+    "tagline": "An espresso journal for people who make coffee at home."
   },
   "actions": {
     "logShot": "Log shot",
