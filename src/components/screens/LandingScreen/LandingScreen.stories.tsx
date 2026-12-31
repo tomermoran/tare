@@ -15,7 +15,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** One promise, one way in (repeated at the end), and when not to choose Tare. */
+/** One promise, one way in (repeated at the end), when not to choose Tare, and how to start. */
 export const Page: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
@@ -24,6 +24,10 @@ export const Page: Story = {
     await expect(starts).toHaveLength(2);
     for (const link of starts) await expect(link).toHaveAttribute("href", args.startHref);
     await expect(canvas.getByText(landing.compare.not.title)).toBeVisible();
+    const steps = within(canvas.getByRole("list")).getAllByRole("listitem");
+    const { equipment, bag, shot } = landing.begin;
+    await expect(steps).toHaveLength(3);
+    for (const [i, step] of [equipment, bag, shot].entries()) await expect(steps[i]).toHaveTextContent(step);
   },
 };
 
