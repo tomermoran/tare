@@ -169,7 +169,7 @@ export function MaintenanceFlow({
           date: t("maintenance.date"),
           dateHint: t("maintenance.dateHint"),
           note: t("maintenance.note"),
-          noteHint: t("maintenance.noteHint"),
+          optional: t("field.optional"),
           save: t("maintenance.save"),
           saveFailed: t("maintenance.saveFailed"),
           retry: t("actions.retry"),

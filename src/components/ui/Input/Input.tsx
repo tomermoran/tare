@@ -3,6 +3,8 @@ import { cx } from "@/lib/cx";
 
 type InputProps = Omit<ComponentProps<"input">, "size"> & {
   label: string;
+  /** The word "Optional", shown beside the label of a field that can stay empty. */
+  optional?: string;
   /** Short helper text under the field. */
   hint?: string;
   /** Replaces the hint and marks the field invalid. */
@@ -19,6 +21,7 @@ type InputProps = Omit<ComponentProps<"input">, "size"> & {
  */
 export function Input({
   label,
+  optional,
   hint,
   error,
   unit,
@@ -30,13 +33,21 @@ export function Input({
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const messageId = `${inputId}-message`;
+  const optionalId = `${inputId}-optional`;
   const message = error ?? hint;
 
   return (
     <div className={cx("flex flex-col gap-2", className)}>
-      <label htmlFor={inputId} className="text-label text-ink-secondary">
-        {label}
-      </label>
+      <div className="flex flex-wrap items-baseline gap-x-2 text-label">
+        <label htmlFor={inputId} className="text-ink">
+          {label}
+        </label>
+        {optional && (
+          <span id={optionalId} className="text-ink-secondary">
+            {optional}
+          </span>
+        )}
+      </div>
       <div
         className={cx(
           "flex h-12 items-center gap-2 rounded-md bg-surface-sunken px-4",
@@ -49,7 +60,7 @@ export function Input({
         <input
           id={inputId}
           aria-invalid={error ? true : undefined}
-          aria-describedby={message ? messageId : undefined}
+          aria-describedby={cx(optional && optionalId, message && messageId) || undefined}
           className={cx(
             "min-w-0 flex-1 bg-transparent text-body text-ink outline-none",
             "placeholder:text-ink-secondary disabled:cursor-not-allowed",

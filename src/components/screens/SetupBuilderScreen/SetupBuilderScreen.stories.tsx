@@ -21,6 +21,7 @@ const labels: SetupBuilderLabels = {
   addName: setup.addName,
   name: setup.name,
   nameHint: setup.nameHint,
+  optional: messages.field.optional,
   useThis: setup.useThis,
   makeThis: setup.makeThis,
   saveFailedTitle: setup.saveFailedTitle,

@@ -66,6 +66,7 @@ export default async function SetupPage() {
               renameTitle: t("setup.renameTitle"),
               name: t("setup.name"),
               nameHint: t("setup.nameHint"),
+              optional: t("field.optional"),
               save: t("actions.save"),
               close: t("actions.close"),
               older: t("setup.older", { count: setups.filter((s) => s.older).length }),

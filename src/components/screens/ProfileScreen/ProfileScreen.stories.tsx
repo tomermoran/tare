@@ -15,6 +15,7 @@ const labels = {
   title: profile.title,
   name: profile.name,
   nameHint: t("profile.nameHint", { role: profile.defaultName }),
+  optional: t("field.optional"),
   save: profile.save,
   saved: profile.saved,
   saveFailed: profile.saveFailed,

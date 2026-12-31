@@ -14,7 +14,7 @@ const labels = {
   date: maintenance.date,
   dateHint: maintenance.dateHint,
   note: maintenance.note,
-  noteHint: maintenance.noteHint,
+  optional: messages.field.optional,
   save: maintenance.save,
   saveFailed: maintenance.saveFailed,
   retry: actions.retry,

@@ -37,6 +37,7 @@ export type ProfileLabels = {
   name: string;
   /** Names the role label, e.g. "…you're shown as “Me”." */
   nameHint: string;
+  optional: string;
   save: string;
   saved: string;
   saveFailed: string;
@@ -120,6 +121,7 @@ export function ProfileScreen({
         <Input
           name="name"
           label={labels.name}
+          optional={labels.optional}
           hint={labels.nameHint}
           value={name}
           maxLength={40}

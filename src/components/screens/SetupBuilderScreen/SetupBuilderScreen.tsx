@@ -40,6 +40,7 @@ export type SetupBuilderLabels = {
   addName: string;
   name: string;
   nameHint: string;
+  optional: string;
   useThis: string;
   makeThis: string;
   saveFailedTitle: string;
@@ -135,7 +136,7 @@ export function SetupBuilderScreen({
 
       {isNew &&
         (nameOpen ? (
-          <Input label={labels.name} hint={labels.nameHint} value={name} maxLength={60} autoComplete="off" onChange={(e) => onNameChange(e.target.value)} />
+          <Input label={labels.name} optional={labels.optional} hint={labels.nameHint} value={name} maxLength={60} autoComplete="off" onChange={(e) => onNameChange(e.target.value)} />
         ) : (
           <Button variant="ghost" size="sm" onClick={onOpenName} className="self-start">
             <Icon name="plus" />
