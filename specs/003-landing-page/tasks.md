@@ -8,7 +8,7 @@ Anyone with the link can open the page on the live site. Tare's own address
 doesn't change yet, so the page can be tried and shown to people first.
 
 - [ ] Show the approved screen at `/welcome`, with its button's address passed in (S1, S2). Done when: `welcomePage.test.ts` shows the page's own title and description; `LandingScreen` stories show both buttons, when to choose something else and the three starting steps.
-- [ ] Add `src/lib/firstVisit.ts` with the marker cookie, and set the marker at `/start` and whenever a session is created (S2, S3). Done when: `startRoute.test.ts` shows the marker set for 400 days, a redirect to the relative address `/` and no caching; `session-route-success.test.ts` shows every new session sets the marker, and `session-route.test.ts` that a refused one doesn't.
+- [x] Add `src/lib/firstVisit.ts` with the marker cookie, and set the marker at `/start` and whenever a session is created (S2, S3). Done when: `startRoute.test.ts` shows the marker set for 400 days, a redirect to the relative address `/` and no caching; `session-route-success.test.ts` shows every new session sets the marker, and `session-route.test.ts` that a refused one doesn't.
 - [ ] Change the app's own description (`app.tagline` in `en.json`) to "An espresso journal for people who make coffee at home." Done when: no page's description says that Tare learns a palate. *Claude's recommendation, not yet confirmed by the product manager: point it out in the pull request, so it can be changed or dropped.*
 
 Whole wave: a browser run against a production build opens `/welcome` with and without the marker, with no request to Firebase or `/api/session`, then presses the button and reaches the start screen at `/`.

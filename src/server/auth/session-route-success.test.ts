@@ -28,6 +28,9 @@ async function post() {
   );
 }
 
+/** The marker that this browser has started, renewed for 400 days. */
+const started = expect.stringMatching(/^tare_started=1;.*Max-Age=34560000/i);
+
 describe("POST /api/session with a valid token", () => {
   it("creates the account and sets an httpOnly session cookie (AC 1, AC 2)", async () => {
     const res = await post();
@@ -36,6 +39,8 @@ describe("POST /api/session with a valid token", () => {
     expect(cookie).toMatch(/^tare_session=test-session-cookie;/);
     expect(cookie).toMatch(/HttpOnly/i);
     expect(cookie).toMatch(/SameSite=lax/i);
+
+    expect(res.headers.getSetCookie()).toContainEqual(started);
 
     const db = testContext.db!;
     const [user] = await db.select().from(users).where(eq(users.firebaseUid, "test-uid-route"));
@@ -47,6 +52,7 @@ describe("POST /api/session with a valid token", () => {
     await post();
     const res = await post();
     expect(res.status).toBe(204);
+    expect(res.headers.getSetCookie()).toContainEqual(started);
     expect(await testContext.db!.select().from(households)).toHaveLength(1);
   });
 });
