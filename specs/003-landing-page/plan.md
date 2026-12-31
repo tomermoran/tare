@@ -73,7 +73,7 @@ New:
 
 Changed:
 
-- `src/i18n/messages/en.json`: the app's description, if confirmed.
+- `src/i18n/messages/en.json`: the app's description.
 - `src/app/api/session/route.ts`: also sets the marker.
 - `docs/qa/first-launch.md` and `docs/qa/google-sign-in.md`: a fresh browser now
   starts at the landing page.
@@ -122,12 +122,14 @@ the product manager runs it on the live site after merging wave 2.
   may then outlive the account, and the person gets an empty Brew. That is what
   happens today, and linking Google prevents it.
 - **We don't really know that a stranger understands the page:** both first-use
-  visitors had background on Tare. `tasks.md` has the product manager show
-  `/welcome` to two people after wave 1, before wave 2 makes it the front door.
+  visitors had background on Tare. The product manager accepted this on
+  2026-12-31 and chose to go straight to everyone new, without showing it to two
+  people first.
 - **The page goes out of date:** it says nothing about AI today, and must be
   reviewed when bag scanning or taste learning ships.
 
 ## Approval
 
 The product manager approved the stories, this plan and the two waves on
-2026-12-30. The app's description (`tasks.md`, wave 1) is still to be confirmed.
+2026-12-30. The app's description (`tasks.md`, wave 1) was confirmed on
+2026-12-31.
