@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { createTranslator } from "next-intl";
-import { useState } from "react";
-import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { useState, type ComponentProps } from "react";
+import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 import { BasketQuestions, CapabilitySection } from "@/components/catalog/BasketQuestions";
 import { CoffeeDetails } from "@/components/catalog/CoffeeDetails";
 import { OriginSheet } from "@/components/catalog/OriginSheet";
@@ -10,7 +10,7 @@ import { ROAST_LEVELS } from "@/domain/roast";
 import type { DoseAnswer } from "@/domain/capabilityQuestions";
 import messages from "@/i18n/messages/en.json";
 import { PhoneFrame } from "../PhoneFrame";
-import { CatalogAddScreen } from "./CatalogAddScreen";
+import { CatalogAddScreen, type CatalogAddErrors } from "./CatalogAddScreen";
 
 const t = createTranslator({ locale: "en", messages });
 const { actions, catalog, setup, states } = messages;
@@ -144,6 +144,63 @@ export const MissingLink: Story = {
   args: { errors: { url: catalog.urlMissing, parent: catalog.makerMissing } },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByText(catalog.urlMissing)).toBeVisible();
+  },
+};
+
+/** Asks for the link, then the maker, like the wired flow. */
+function Answering(props: ComponentProps<typeof CatalogAddScreen>) {
+  const [url, setUrl] = useState("");
+  const [errors, setErrors] = useState<CatalogAddErrors>({});
+  return (
+    <CatalogAddScreen
+      {...props}
+      url={url}
+      onUrlChange={setUrl}
+      errors={errors}
+      onSave={() => setErrors({ url: url ? undefined : catalog.urlMissing, parent: catalog.makerMissing })}
+    />
+  );
+}
+
+/** Each save goes to the first thing still missing, so its message is never out of view. */
+export const SaveShowsWhatIsMissing: Story = {
+  render: (args) => <Answering {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const save = canvas.getByRole("button", { name: catalog.save });
+    await userEvent.click(save);
+    const url = canvas.getByLabelText(catalog.url);
+    await waitFor(() => expect(url).toHaveFocus());
+    await expect(url).toHaveAccessibleDescription(catalog.urlMissing);
+
+    await userEvent.type(url, "https://example.com/hand-mill-40");
+    // Pressing save leaves the link focused (false: the default was prevented),
+    // so the link's check can't move the button before the click lands.
+    await expect(fireEvent.mouseDown(save)).toBe(false);
+    await userEvent.click(save);
+    const maker = canvas.getByRole("button", { name: new RegExp(`^${catalog.maker}`) });
+    await waitFor(() => expect(maker).toHaveFocus());
+    await expect(maker).toHaveAccessibleDescription(catalog.makerMissing);
+  },
+};
+
+/** A duplicate found while saving is brought to the person too. */
+export const SaveFindsDuplicate: Story = {
+  args: { url: "https://example.com/zero", onUseExisting: fn() },
+  render: function Render(args) {
+    const [duplicate, setDuplicate] = useState<string>();
+    return (
+      <CatalogAddScreen
+        {...args}
+        duplicate={duplicate}
+        onSave={() => setDuplicate(t("catalog.duplicateFound", { name: "Grinder Zero", maker: "Example Works" }))}
+      />
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: catalog.save }));
+    await waitFor(() => expect(canvas.getByRole("button", { name: catalog.useExisting })).toHaveFocus());
   },
 };
 

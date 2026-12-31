@@ -17,7 +17,7 @@ import {
   type GrinderAnswers,
   type MachineAnswers,
 } from "@/domain/capabilityQuestions";
-import { normalizeUrl } from "@/domain/url";
+import { completeUrl, normalizeUrl } from "@/domain/url";
 import { returnWithSelection } from "@/lib/returnTo";
 import { createHardwareEntryAction } from "@/server/actions/catalog";
 import type { CatalogMatch } from "@/server/dal/catalogAdd";
@@ -99,12 +99,12 @@ export function HardwareAddFlow({
   const backWith = (id: string) => proceed(() => router.replace(returnWithSelection(returnTo, id)));
 
   const checkUrl = async () => {
-    const normalized = normalizeUrl(url);
+    const normalized = normalizeUrl(completeUrl(url));
     if (!normalized || checked.current === normalized) return;
     checked.current = normalized;
     setCheck("checking");
     try {
-      const res = await fetch(`/api/catalog/check-url?${new URLSearchParams({ catalog: "hardware", url })}`);
+      const res = await fetch(`/api/catalog/check-url?${new URLSearchParams({ catalog: "hardware", url: completeUrl(url) })}`);
       if (!res.ok) throw new Error(String(res.status));
       const { match } = (await res.json()) as { match: CatalogMatch | null };
       setDuplicate(match);
@@ -120,22 +120,29 @@ export function HardwareAddFlow({
 
   const save = async () => {
     const next: CatalogAddErrors = {};
-    if (!normalizeUrl(url)) next.url = t("catalog.urlMissing");
+    if (!normalizeUrl(completeUrl(url))) next.url = t("catalog.urlMissing");
     if (!makerId) next.parent = t("catalog.makerMissing");
     if (makerId === NEW_MAKER) {
       if (!makerName.trim()) next.parentName = t("catalog.makerNameMissing");
-      if (!normalizeUrl(makerUrl)) next.parentUrl = t("catalog.makerUrlMissing");
+      if (!normalizeUrl(completeUrl(makerUrl))) next.parentUrl = t("catalog.makerUrlMissing");
     }
     if (!name.trim()) next.name = t("catalog.modelMissing");
     setErrors(next);
     if (Object.keys(next).length) return;
 
     setState("saving");
-    const result = await createHardwareEntryAction({
-      maker: makerId === NEW_MAKER ? { name: makerName, url: makerUrl } : { id: makerId! },
-      model: { name, kind, url, capabilities: capabilitiesFor(kind) },
-      ...extras.input,
-    });
+    let result: Awaited<ReturnType<typeof createHardwareEntryAction>>;
+    try {
+      result = await createHardwareEntryAction({
+        maker: makerId === NEW_MAKER ? { name: makerName, url: completeUrl(makerUrl) } : { id: makerId! },
+        model: { name, kind, url: completeUrl(url), capabilities: capabilitiesFor(kind) },
+        ...extras.input,
+      });
+    } catch {
+      // The request itself failed, e.g. offline.
+      setState("failed");
+      return;
+    }
     if (result.ok) return backWith(result.data.id);
     setState("idle");
     if (result.error === "duplicate") return setDuplicate(result.match);
@@ -177,7 +184,7 @@ export function HardwareAddFlow({
         onUrlChange={(v) => {
           setUrl(v);
           setErrors((e) => ({ ...e, url: undefined }));
-          if (normalizeUrl(v) !== checked.current) setDuplicate(null);
+          if (normalizeUrl(completeUrl(v)) !== checked.current) setDuplicate(null);
         }}
         onUrlBlur={checkUrl}
         check={check}

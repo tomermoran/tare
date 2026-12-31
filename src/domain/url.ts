@@ -88,3 +88,12 @@ export function normalizeUrl(raw: string): string | null {
 
   return `${host}${path ? `/${path}` : ""}${query ? `?${query}` : ""}`;
 }
+
+/** A host with a dot, then a path, query, hash or nothing. */
+const BARE_LINK = /^[^\s:/@?#]+\.[^\s:/@?#]+(?=[/?#]|$)/;
+
+/** A link as people type it: "example.com/mill" gets its https://. Anything else is only trimmed. */
+export function completeUrl(raw: string): string {
+  const link = raw.trim();
+  return BARE_LINK.test(link) ? `https://${link}` : link;
+}
