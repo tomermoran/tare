@@ -164,7 +164,7 @@ export function AddPartFlow({
           nickname: t("unit.nickname"),
           nicknameHint: t("unit.nicknameHint"),
           acquired: t("unit.acquired"),
-          acquiredHint: t("unit.acquiredHint"),
+          optional: t("field.optional"),
           aboutModel: t("unit.aboutModel"),
           save: t("unit.save"),
           saveFailedTitle: t("unit.saveFailedTitle"),

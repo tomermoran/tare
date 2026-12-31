@@ -27,7 +27,7 @@ export type UnitAddLabels = {
   nickname: string;
   nicknameHint: string;
   acquired: string;
-  acquiredHint: string;
+  optional: string;
   aboutModel: string;
   save: string;
   saveFailedTitle: string;
@@ -135,6 +135,7 @@ export function UnitAddScreen({
 
       <Input
         label={labels.nickname}
+        optional={labels.optional}
         hint={labels.nicknameHint}
         value={nickname}
         maxLength={60}
@@ -144,7 +145,7 @@ export function UnitAddScreen({
       <Input
         type="date"
         label={labels.acquired}
-        hint={labels.acquiredHint}
+        optional={labels.optional}
         value={acquired}
         max={maxDate}
         onChange={(e) => onAcquiredChange(e.target.value)}

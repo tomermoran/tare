@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button/Button";
 import { ChipGroup } from "@/components/ui/ChipGroup/ChipGroup";
 import { Input } from "@/components/ui/Input/Input";
@@ -12,7 +14,9 @@ import { SelectField } from "@/components/ui/SelectField/SelectField";
  * before anything else is typed. Then the maker (or roaster), chosen or
  * new with its own link, the name, a preset kind, and slots for the
  * capability questions and "more links and names". Props only; the same
- * screen serves hardware and coffee. Errors are in ink, never signal.
+ * screen serves hardware and coffee. Errors are in ink, never signal. A save
+ * that needs something first moves focus there: the form is longer than a
+ * phone screen, so a message at its top would go unseen.
  */
 
 export type CatalogAddLabels = {
@@ -97,13 +101,30 @@ export function CatalogAddScreen({
   onCancel: () => void;
 }) {
   const saving = state === "saving";
+  const form = useRef<HTMLFormElement>(null);
+  const parentErrorId = useId();
+  /** Save was pressed and hasn't been answered yet. */
+  const answering = useRef(false);
+
+  useEffect(() => {
+    if (!answering.current || saving) return;
+    const target = form.current?.querySelector<HTMLElement>('[aria-invalid="true"], [data-needs-answer] button');
+    if (target || state === "failed") answering.current = false;
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "center" });
+  }, [errors, duplicate, saving, state]);
+
   return (
     <form
+      ref={form}
       className="flex flex-col gap-6"
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
-        if (!saving) onSave();
+        if (saving) return;
+        answering.current = true;
+        onSave();
       }}
     >
       <PageHeader
@@ -134,9 +155,11 @@ export function CatalogAddScreen({
         </p>
         {check === "failed" && <Notice>{labels.checkFailed}</Notice>}
         {duplicate && (
-          <Notice action={onUseExisting ? { label: labels.useExisting, onClick: onUseExisting } : undefined}>
-            {duplicate}
-          </Notice>
+          <div data-needs-answer>
+            <Notice action={onUseExisting ? { label: labels.useExisting, onClick: onUseExisting } : undefined}>
+              {duplicate}
+            </Notice>
+          </div>
         )}
       </div>
 
@@ -144,10 +167,16 @@ export function CatalogAddScreen({
         <ChipGroup label={labels.kindLabel} options={kinds} value={kind} onChange={onKindChange} />
       )}
 
-      <div className="flex flex-col gap-2">
-        <SelectField look="field" label={labels.parent} value={parent ?? labels.chooseParent} onClick={onChooseParent} />
+      <div className="flex flex-col gap-2" data-needs-answer={errors.parent ? true : undefined}>
+        <SelectField
+          look="field"
+          label={labels.parent}
+          value={parent ?? labels.chooseParent}
+          onClick={onChooseParent}
+          describedBy={errors.parent ? parentErrorId : undefined}
+        />
         {errors.parent && (
-          <p role="alert" className="text-label text-ink">
+          <p id={parentErrorId} role="alert" className="text-label text-ink">
             {errors.parent}
           </p>
         )}
@@ -193,7 +222,16 @@ export function CatalogAddScreen({
         </Notice>
       )}
 
-      <Button type="submit" variant="primary" fullWidth disabled={saving} aria-busy={saving || undefined}>
+      <Button
+        type="submit"
+        variant="primary"
+        fullWidth
+        disabled={saving}
+        aria-busy={saving || undefined}
+        // Pressing must not blur the link: its check would add a line above and
+        // move this button out from under the pointer, losing the click.
+        onMouseDown={(e) => e.preventDefault()}
+      >
         {labels.save}
       </Button>
     </form>

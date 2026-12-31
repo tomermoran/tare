@@ -19,6 +19,8 @@ type SelectFieldProps = {
   hiddenLabel?: string;
   /** Type classes for the quiet look's value, e.g. "text-h1". */
   valueClassName?: string;
+  /** The id of an error shown with the field look. */
+  describedBy?: string;
   className?: string;
 };
 
@@ -45,6 +47,7 @@ export function SelectField({
   label,
   hiddenLabel,
   valueClassName,
+  describedBy,
   className,
 }: SelectFieldProps) {
   if (look === "quiet") {
@@ -76,6 +79,7 @@ export function SelectField({
       type="button"
       aria-haspopup="dialog"
       onClick={onClick}
+      aria-describedby={describedBy}
       className={cx(
         "flex w-full items-center justify-between gap-3 bg-surface-sunken px-4 py-2.5 text-start transition-colors hover:bg-line",
         className,

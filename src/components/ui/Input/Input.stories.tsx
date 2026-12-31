@@ -38,6 +38,16 @@ export const WithUnitAndHint: Story = {
   },
 };
 
+/** "Optional" sits beside the label and is read with the field; the hint stays below. */
+export const Optional: Story = {
+  args: { label: messages.unit.nickname, optional: messages.field.optional, hint: messages.unit.nicknameHint },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByLabelText(messages.unit.nickname)).toHaveAccessibleDescription(
+      `${messages.field.optional} ${messages.unit.nicknameHint}`,
+    );
+  },
+};
+
 export const WithError: Story = {
   args: {
     label: shot.dose,

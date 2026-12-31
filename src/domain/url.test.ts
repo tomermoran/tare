@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeUrl } from "./url";
+import { completeUrl, normalizeUrl } from "./url";
 
 describe("normalizeUrl", () => {
   // Pairs that must normalise to the same link.
@@ -63,5 +63,20 @@ describe("normalizeUrl", () => {
     ["a host without a dot", "http://localhost:3000/p"],
   ])("returns null for %s", (_label, raw) => {
     expect(normalizeUrl(raw)).toBeNull();
+  });
+});
+
+describe("completeUrl", () => {
+  it.each([
+    ["example.com", "https://example.com"],
+    [" www.example.com/mill?v=1 ", "https://www.example.com/mill?v=1"],
+    ["http://example.com/mill", "http://example.com/mill"],
+    ["Hand Mill 40", "Hand Mill 40"],
+    ["mailto:someone@example.com", "mailto:someone@example.com"],
+    ["someone@example.com", "someone@example.com"],
+    ["javascript:alert(1)", "javascript:alert(1)"],
+    ["", ""],
+  ])("%s becomes %s", (raw, link) => {
+    expect(completeUrl(raw)).toBe(link);
   });
 });

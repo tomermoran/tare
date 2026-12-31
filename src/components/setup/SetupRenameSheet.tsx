@@ -15,6 +15,7 @@ export type SetupRenameLabels = {
   title: string;
   name: string;
   nameHint: string;
+  optional: string;
   save: string;
   close: string;
   saveFailed: string;
@@ -62,6 +63,7 @@ export function SetupRenameSheet({
       >
         <Input
           label={labels.name}
+          optional={labels.optional}
           hint={labels.nameHint}
           value={value}
           maxLength={60}

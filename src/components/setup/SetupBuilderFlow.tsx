@@ -146,6 +146,7 @@ export function SetupBuilderFlow({
         addName: t("setup.addName"),
         name: t("setup.name"),
         nameHint: t("setup.nameHint"),
+        optional: t("field.optional"),
         useThis: t("setup.useThis"),
         makeThis: t("setup.makeThis"),
         saveFailedTitle: t("setup.saveFailedTitle"),

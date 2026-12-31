@@ -17,7 +17,7 @@ export type MaintenanceSheetLabels = {
   date: string;
   dateHint: string;
   note: string;
-  noteHint: string;
+  optional: string;
   save: string;
   saveFailed: string;
   retry: string;
@@ -100,7 +100,7 @@ export function MaintenanceSheet({
           max={today}
           onChange={(e) => onChange({ day: e.target.value })}
         />
-        <Input label={labels.note} hint={labels.noteHint} value={value.note} maxLength={500} onChange={(e) => onChange({ note: e.target.value })} />
+        <Input label={labels.note} optional={labels.optional} value={value.note} maxLength={500} onChange={(e) => onChange({ note: e.target.value })} />
       </div>
     </Sheet>
   );

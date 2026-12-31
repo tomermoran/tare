@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
 import { SelectSheet } from "@/components/ui/SelectSheet/SelectSheet";
 import { MARKETS } from "@/domain/markets";
-import { normalizeUrl } from "@/domain/url";
+import { completeUrl, normalizeUrl } from "@/domain/url";
 import type { CatalogExtras, CatalogMatch } from "@/server/dal/catalogAdd";
 import { MoreLinksAndNames, type ExtraKind, type ExtraRow } from "./MoreLinksAndNames";
 
@@ -49,7 +49,7 @@ export function useCatalogExtras({
     setRows((r) => ({ ...r, [kind]: r[kind].map((row, i) => (i === index ? { ...row, ...patch } : row)) }));
 
   const checkLink = async (index: number) => {
-    const url = rows.links[index]?.value ?? "";
+    const url = completeUrl(rows.links[index]?.value ?? "");
     const normalized = normalizeUrl(url);
     if (!normalized || checked.current[index] === normalized) return;
     checked.current[index] = normalized;
@@ -72,7 +72,7 @@ export function useCatalogExtras({
   };
 
   const input: CatalogExtras = {
-    urls: rows.links.filter((r) => r.value.trim()).map((r) => ({ url: r.value, market: r.market })),
+    urls: rows.links.filter((r) => r.value.trim()).map((r) => ({ url: completeUrl(r.value), market: r.market })),
     aliases: rows.names.filter((r) => r.value.trim()).map((r) => ({ name: r.value, market: r.market })),
   };
   const dirty = rows.links.some((r) => r.value.trim()) || rows.names.some((r) => r.value.trim());
@@ -101,7 +101,7 @@ export function useCatalogExtras({
       names={rows.names}
       onChange={(kind, index, value) => {
         update(kind, index, { value });
-        if (kind === "links" && normalizeUrl(value) !== checked.current[index]) {
+        if (kind === "links" && normalizeUrl(completeUrl(value)) !== checked.current[index]) {
           setDuplicates((d) => Object.assign([...d], { [index]: null }));
         }
       }}

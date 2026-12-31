@@ -16,6 +16,9 @@
     "back": "Back",
     "done": "Done"
   },
+  "field": {
+    "optional": "Optional"
+  },
   "shot": {
     "dose": "Dose",
     "yield": "Yield",
@@ -69,7 +72,7 @@
     "defaultName": "Me",
     "title": "Profile",
     "name": "Your name",
-    "nameHint": "Optional. Without one, you're shown as “{role}”.",
+    "nameHint": "Without one, you're shown as “{role}”.",
     "save": "Save name",
     "saved": "Saved.",
     "saveFailed": "Couldn't save your name. Your text is kept, so you can try again.",
@@ -302,7 +305,6 @@
     "date": "Date",
     "dateHint": "Today, or an earlier day.",
     "note": "Note",
-    "noteHint": "Optional.",
     "isRecalibration": "Recalibration",
     "isRecalibrationHint": "The dial numbers mean something new from here.",
     "recalibration": "Recalibration",
@@ -356,9 +358,8 @@
     "changeModel": "Change",
     "modelMissing": "Choose the model first.",
     "nickname": "Nickname",
-    "nicknameHint": "Optional. Handy if you have two of the same.",
+    "nicknameHint": "Handy if you have two of the same.",
     "acquired": "Got it on",
-    "acquiredHint": "Optional.",
     "aboutModel": "About this model",
     "save": "Add part",
     "saveFailedTitle": "Couldn't add the part",
@@ -476,7 +477,7 @@
     "closest": "Recipes on “{name}” will give your dial-in a head start.",
     "addName": "Add a name",
     "name": "Name",
-    "nameHint": "Optional. Without one, it's shown by its parts.",
+    "nameHint": "Without one, it's shown by its parts.",
     "useThis": "Use this setup",
     "makeThis": "Make this setup",
     "missingParts": "Choose your {kinds} to make a setup.",

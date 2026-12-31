@@ -40,6 +40,7 @@ export type SetupListLabels = {
   renameTitle: string;
   name: string;
   nameHint: string;
+  optional: string;
   save: string;
   close: string;
   /** "2 older setups", counted by the caller. */
@@ -154,6 +155,7 @@ export function SetupList({ items, labels }: { items: SetupListItem[]; labels: S
           title: labels.renameTitle,
           name: labels.name,
           nameHint: labels.nameHint,
+          optional: labels.optional,
           save: labels.save,
           close: labels.close,
           saveFailed: labels.saveFailed,

@@ -109,7 +109,7 @@ export const Portions: Story = {
   play: async ({ canvasElement, args }) => {
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: log.coffee });
     const rows = within(dialog).getAllByRole("button").filter((b) => b.closest("li"));
-    await expect(rows.at(-2)).toHaveTextContent(portion.state.frozen);
+    await expect(rows.at(-1)).toHaveTextContent(portion.state.frozen);
     await userEvent.click(within(dialog).getByRole("button", { name: log.addBag }));
     await expect(args.footerRow!.onClick).toHaveBeenCalled();
   },
@@ -141,6 +141,21 @@ export const HiddenChosenMilk: Story = {
     const current = within(dialog).getByRole("button", { current: true });
     await expect(current).toHaveTextContent(milks.whole);
     await expect(current).toHaveTextContent(milkList.hidden);
+  },
+};
+
+/** A list longer than the screen: the last row stays in view without scrolling. */
+export const LongList: Story = {
+  args: {
+    title: messages.catalog.maker,
+    options: Array.from({ length: 40 }, (_, i) => ({ id: `m${i}`, primary: `Example Maker ${i + 1}` })),
+    initialValue: null,
+    footerRow: { label: messages.catalog.newMaker, icon: "plus", onClick: fn() },
+  },
+  play: async ({ canvasElement }) => {
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: messages.catalog.maker });
+    const row = within(dialog).getByRole("button", { name: messages.catalog.newMaker });
+    await waitFor(() => expect(row.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight));
   },
 };
 

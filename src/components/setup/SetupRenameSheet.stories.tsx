@@ -16,6 +16,7 @@ const labels = {
   title: setup.renameTitle,
   name: setup.name,
   nameHint: setup.nameHint,
+  optional: messages.field.optional,
   save: actions.save,
   close: actions.close,
   saveFailed: states.saveFailed,

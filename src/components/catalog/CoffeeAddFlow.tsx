@@ -8,7 +8,7 @@ import { useUnsavedChanges } from "@/components/task/useUnsavedChanges";
 import { SelectSheet } from "@/components/ui/SelectSheet/SelectSheet";
 import { labelOrigin, originChoices, parseOrigin } from "@/domain/origin";
 import { ROAST_LEVELS, type RoastLevel } from "@/domain/roast";
-import { normalizeUrl } from "@/domain/url";
+import { completeUrl, normalizeUrl } from "@/domain/url";
 import { returnWithSelection } from "@/lib/returnTo";
 import { createCoffeeEntryAction } from "@/server/actions/catalog";
 import type { CatalogMatch } from "@/server/dal/catalogAdd";
@@ -85,12 +85,12 @@ export function CoffeeAddFlow({
   const backWith = (id: string) => proceed(() => router.replace(returnWithSelection(returnTo, id)));
 
   const checkUrl = async () => {
-    const normalized = normalizeUrl(url);
+    const normalized = normalizeUrl(completeUrl(url));
     if (!normalized || checked.current === normalized) return;
     checked.current = normalized;
     setCheck("checking");
     try {
-      const res = await fetch(`/api/catalog/check-url?${new URLSearchParams({ catalog: "coffee", url })}`);
+      const res = await fetch(`/api/catalog/check-url?${new URLSearchParams({ catalog: "coffee", url: completeUrl(url) })}`);
       if (!res.ok) throw new Error(String(res.status));
       const { match } = (await res.json()) as { match: CatalogMatch | null };
       setDuplicate(match);
@@ -103,28 +103,35 @@ export function CoffeeAddFlow({
 
   const save = async () => {
     const next: CatalogAddErrors = {};
-    if (!normalizeUrl(url)) next.url = t("catalog.urlMissing");
+    if (!normalizeUrl(completeUrl(url))) next.url = t("catalog.urlMissing");
     if (!roasterId) next.parent = t("catalog.roasterMissing");
     if (roasterId === NEW_ROASTER) {
       if (!roasterName.trim()) next.parentName = t("catalog.roasterNameMissing");
-      if (!normalizeUrl(roasterUrl)) next.parentUrl = t("catalog.roasterUrlMissing");
+      if (!normalizeUrl(completeUrl(roasterUrl))) next.parentUrl = t("catalog.roasterUrlMissing");
     }
     if (!name.trim()) next.name = t("catalog.beanMissing");
     setErrors(next);
     if (Object.keys(next).length) return;
 
     setState("saving");
-    const result = await createCoffeeEntryAction({
-      roaster: roasterId === NEW_ROASTER ? { name: roasterName, url: roasterUrl } : { id: roasterId! },
-      bean: {
-        name,
-        url,
-        roastLevel: roast && roast !== NOT_SURE ? roast : undefined,
-        tastingNotes: notes.split(","),
-        origin,
-      },
-      ...extras.input,
-    });
+    let result: Awaited<ReturnType<typeof createCoffeeEntryAction>>;
+    try {
+      result = await createCoffeeEntryAction({
+        roaster: roasterId === NEW_ROASTER ? { name: roasterName, url: completeUrl(roasterUrl) } : { id: roasterId! },
+        bean: {
+          name,
+          url: completeUrl(url),
+          roastLevel: roast && roast !== NOT_SURE ? roast : undefined,
+          tastingNotes: notes.split(","),
+          origin,
+        },
+        ...extras.input,
+      });
+    } catch {
+      // The request itself failed, e.g. offline.
+      setState("failed");
+      return;
+    }
     if (result.ok) return backWith(result.data.id);
     setState("idle");
     if (result.error === "duplicate") return setDuplicate(result.match);
@@ -167,7 +174,7 @@ export function CoffeeAddFlow({
         onUrlChange={(v) => {
           setUrl(v);
           setErrors((e) => ({ ...e, url: undefined }));
-          if (normalizeUrl(v) !== checked.current) setDuplicate(null);
+          if (normalizeUrl(completeUrl(v)) !== checked.current) setDuplicate(null);
         }}
         onUrlBlur={checkUrl}
         check={check}

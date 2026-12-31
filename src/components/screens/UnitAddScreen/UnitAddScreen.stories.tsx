@@ -19,7 +19,7 @@ const labels: UnitAddLabels = {
   nickname: unit.nickname,
   nicknameHint: unit.nicknameHint,
   acquired: unit.acquired,
-  acquiredHint: unit.acquiredHint,
+  optional: messages.field.optional,
   aboutModel: unit.aboutModel,
   save: unit.save,
   saveFailedTitle: unit.saveFailedTitle,

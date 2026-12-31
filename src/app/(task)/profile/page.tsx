@@ -68,6 +68,7 @@ async function Profile() {
         title: t("profile.title"),
         name: t("profile.name"),
         nameHint: t("profile.nameHint", { role: t("profile.defaultName") }),
+        optional: t("field.optional"),
         save: t("profile.save"),
         saved: t("profile.saved"),
         saveFailed: t("profile.saveFailed"),
