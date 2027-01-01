@@ -12,7 +12,9 @@ taste, then learn from other people with a similar palate.
 | Later | 5. Start a new bag from similar palates | Start a new bag from what worked for people with your taste, instead of from scratch (#39) |
 
 Also Later, not yet placed: weather as a drift factor, pressure profiles, a
-combined freshness score.
+combined freshness score, and filling in a new catalog entry from its product
+page link (Tare fills in what it can read, and the user checks it before
+saving).
 
 **Before release 1:** phase 1 is built, but three checks on real devices with
 a real Google account are still open: joining a household (#859), linking
