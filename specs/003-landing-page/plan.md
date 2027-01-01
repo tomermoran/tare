@@ -36,7 +36,12 @@ script looks for a stored user record in the browser's own storage and, if there
 goes to `/start`. An empty Firebase store doesn't count: cancelling Google sign-in
 on an invitation can leave one. The script never creates the store. It doesn't load Firebase or contact anyone. If the storage can't
 be read, the landing page stays, and "Start your journal" still opens their
-history.
+history. With cookies blocked the script does nothing, because `/start` would only
+lead back to the same page.
+
+**Back after starting.** Safari can bring the landing page back from memory without
+asking the server. When that happens at `/`, the same script loads the page again,
+and the marker leads to Brew. Found while building wave 2, in Safari's engine.
 
 **What this can't get in the way of.** The check runs for `/` only. Invitations
 (`/join`), Google's sign-in pages (`/__/auth`), the API and every inner page never
@@ -100,9 +105,9 @@ tests for the check and for `/start` live in `src/lib`.
 | S1 | Invitation unchanged | `firstVisit.test.ts`: the check covers only `/`; browser run on `/join`, and from a dead link's "Open Tare" |
 | S2 | Start opens the app | `startRoute.test.ts`: marker set, redirect to `/`, not cached; `LandingScreen` stories: both buttons lead to `/start`; browser run |
 | S2 | Slow, failed, retry | `StartGate` stories, already written; browser run: a failed start and a reload stay in the app |
-| S2 | Back before adding anything; the button for someone who uses Tare | `firstVisit.test.ts`: marker means Brew; live checklist |
+| S2 | Back before adding anything; the button for someone who uses Tare | `firstVisit.test.ts`: marker means Brew; `ReturningVisitor` story: restored from memory; browser run in Chromium and WebKit; live checklist |
 | S3 | Back later, session expired, joined by invitation | `firstVisit.test.ts`; `session-route-success.test.ts`: every new session sets the marker |
-| S3 | From before the marker | `ReturningVisitor` stories: account found, store with no account, no store, storage unreadable, at `/welcome`; browser run; live checklist with a real account |
+| S3 | From before the marker | `ReturningVisitor` stories: account found, store with no account, no store, storage unreadable, cookies blocked, at `/welcome`; browser run; live checklist with a real account |
 | S3 | Browser data cleared | `firstVisit.test.ts`: no cookies means the landing page |
 
 "Browser run" is a scripted run against a production build, reported in the pull
