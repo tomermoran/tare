@@ -87,6 +87,11 @@ expected answer looks like the advice Tare gives.
 - **Judge a case:** before answering, agrees, disagrees, all done.
 - **Send:** reviewing, sending, sent, failed, changed on `main` meanwhile.
 
+## Decided
+
+- Changes go to GitHub as a pull request the product manager merges, not straight
+  to the database (product manager, 2027-01-01).
+
 ## Assumptions
 
 - "Evals" means the two sets above.
@@ -98,4 +103,3 @@ expected answer looks like the advice Tare gives.
 
 - Does a human tester judge cases without seeing the answer, as written here, or
   edit them like the product manager?
-- Do changes go to GitHub for review, as written here, or take effect at once?
