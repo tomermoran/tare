@@ -107,7 +107,8 @@ export async function updateDrink(id: string, changes: DrinkChanges, labelOf: Dr
     }
     if (changes.typicalMilkMl !== undefined) {
       if (!drink.hasMilk) throw new InvalidUsualMilkError();
-      checkUsualMilk(changes.typicalMilkMl);
+      // The amount it already has is never refused: the starter macchiato's 15 ml isn't in tens.
+      if (changes.typicalMilkMl !== drink.typicalMilkMl) checkUsualMilk(changes.typicalMilkMl);
       set.typicalMilkMl = changes.typicalMilkMl;
     }
     if (changes.hidden !== undefined) {
