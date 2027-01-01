@@ -19,7 +19,11 @@ TASK-01-01-08-QA1 once milks ship.
 Use a test Firebase project in `.env.local` and `npm run dev`. Use a private
 window so the browser starts with no Firebase account and no cookie.
 
-1. **First open.** Open `http://localhost:3000`. Expect the wordmark, then
+A new visitor sees the landing page first (`specs/003-landing-page`). Below,
+"open the app" in a new window includes pressing "Start your journal" there.
+
+1. **First open.** Open `http://localhost:3000`. Expect the landing page and no
+   `POST /api/session`. Press "Start your journal": the wordmark, then
    Brew's empty state with the tab bar. No sign-in, consent or questions.
    DevTools › Network shows exactly one `POST /api/session` → 204.
 2. **What was created.** `npm run db:studio`: one new row each in `users`,
@@ -35,4 +39,22 @@ window so the browser starts with no Firebase account and no cookie.
 5. **Reopen.** Close the tab and open the app again in the same window. It
    goes straight to the app with no `POST /api/session`. Delete the
    `tare_session` cookie (DevTools › Application › Cookies) and reload: one
-   exchange, and db:studio shows no new household (same Firebase account).
+   exchange, no landing page, and db:studio shows no new household (same
+   Firebase account).
+
+## Live site
+
+After a change to the landing page or to starting, in a private window on a
+computer. None of it needs the database. Keep the window open until the end, with
+a second tab in it: closing a private window deletes its data.
+
+- [ ] **1.** Open Tare: the landing page. Press "Start your journal": the
+      first-run steps, with no sign-in.
+- [ ] **2.** Close the tab and open Tare again in the same window: the first-run
+      steps.
+- [ ] **3.** Add a machine, then open `/welcome` and press the button: Brew, with
+      the machine still in Setup.
+- [ ] **4.** Delete the `tare_session` cookie (DevTools › Application › Cookies)
+      and open Tare: Brew, with the machine still there.
+- [ ] **5.** Delete both `tare_session` and `tare_started` and open Tare: Brew,
+      with the machine still there. The landing page may show for a moment.

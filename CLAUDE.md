@@ -19,8 +19,11 @@ gives drift-aware dial-in advice. Portfolio prototype. Product spec:
 Built so far in phase 1:
 - Logging, tasting and the Journal; recipes, setups, beans and the coffee
   clocks; drinks, milks and the people you brew for.
-- Firebase Auth: an anonymous account on first visit, with no sign-in screen,
-  that can be linked to Google to keep history across phones.
+- A landing page at `/` for browsers that haven't started, and at `/welcome` for
+  everyone; `src/proxy.ts` decides (`specs/003-landing-page/`).
+- Firebase Auth: an anonymous account on starting ("Start your journal", or a
+  link straight into the app), never by looking at the landing page. There is no
+  sign-in screen, and it can be linked to Google to keep history across phones.
 - Households: invite links, joining, pending invites and leaving.
 - The grind drift engine (`src/domain/drift`) and the suggestion engine
   (`src/domain/suggest`). Both are plain rules, not AI, and each has a
