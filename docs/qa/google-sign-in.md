@@ -9,34 +9,36 @@ accounts, G1, G2 and G3, that have never been used with Tare. "Fresh" means a ne
 Private tab, with every other Private tab closed first. Open links in Safari
 itself, not inside another app.
 
+Tare opens on the landing page in a fresh tab. Invitation links skip it.
+
 These checks run on the live app and leave test households behind, so don't use
 your own Tare browser or Google account.
 
 ## Link a Google account (#879)
 
-- [ ] **1. iPhone, fresh tab.** Open Tare and add any machine (that is enough to
+- [ ] **1. iPhone, fresh tab.** Open Tare, press "Start your journal" and add any machine (that is enough to
       count as history). Then Profile → "Link your Google account" and choose
       G1. You land back on Profile, which says "Linked to Google", and the
       machine is still in Setup. *The bug: you land back on Profile, not
       linked, with no message.*
-- [ ] **2. iPhone, new fresh tab.** Start linking, then go back from Google's
+- [ ] **2. iPhone, new fresh tab.** Press "Start your journal", then start linking, then go back from Google's
       page. You are on Profile, not linked, with no error, and the button can be
       tapped again.
 - [ ] **3. Same tab, offline.** With Profile open, turn on Airplane Mode and tap
       "Link your Google account". It says "Couldn't link right now. Nothing has
       changed." with "Try again". Turn Airplane Mode off.
-- [ ] **4. Computer, fresh window.** Add a machine and link G2 from Profile. A
+- [ ] **4. Computer, fresh window.** Press "Start your journal", add a machine and link G2 from Profile. A
       pop-up opens and closes, and Profile says "Linked to Google".
 
 ## Keep two histories apart (#890)
 
-- [ ] **5. iPhone, fresh tab, decline.** On Brew tap "Already use Tare? Sign in
+- [ ] **5. iPhone, fresh tab, decline.** Press "Start your journal", then on Brew tap "Already use Tare? Sign in
       with Google" and choose G1. "This Google account already has a Tare
       history" appears. Cancel: Brew is still empty.
 - [ ] **6. Same tab, switch.** Do it again and tap "Switch to that history".
       Brew says "Switched to your Tare history." and the machine from check
       1 is in Setup.
-- [ ] **7. iPhone, fresh tab with its own history.** Add a machine, then
+- [ ] **7. iPhone, fresh tab with its own history.** Press "Start your journal", add a machine, then
       link G1 from Profile. It warns that switching leaves this device's shots behind. Cancel:
       the machine is still there and Profile is not linked.
 

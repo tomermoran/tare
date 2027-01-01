@@ -73,6 +73,7 @@ Agreed while reviewing the schema in S-08, which already reflects them.
   - *Local days use the device's time zone,* sent in a cookie, for "today", grouping by day, the time-of-day drink and bean age. Nothing is stored for it.
 
 - **Pinning updates the coffee's recipe by default (DQ-29).** "This bag only" is an explicit choice that pins a batch override. A coffee's first recipe is always the coffee's, never a bag's. Removing a bag's own recipe marks it removed rather than deleting it: it stops applying and is kept, like older pins.
+- **New visitors see a landing page first (January 2027).** Tare's address shows what Tare is and why to use it until this browser has started; after that it shows Brew, even once the session has expired. `/welcome` shows the same page to everyone. The account is created on starting, not by looking: with "Start your journal", or by opening a link straight into the app. Invitations skip the page. Clearing the browser's data brings it back. Details: `specs/003-landing-page/`.
 
 ## S-03 The North Star Vision & UVP
 
