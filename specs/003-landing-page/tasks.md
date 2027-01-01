@@ -5,15 +5,15 @@ Plan: `plan.md`. Each wave is one pull request; tasks within a wave don't depend
 ## Wave 1: See the page at /welcome and start from it
 
 Anyone with the link can open the page on the live site. Tare's own address
-doesn't change yet, so the page can be tried and shown to people first.
+doesn't change yet, so the page can be tried first.
 
-- [ ] Show the approved screen at `/welcome`, with its button's address passed in (S1, S2). Done when: `welcomePage.test.ts` shows the page's own title and description; `LandingScreen` stories show both buttons, when to choose something else and the three starting steps.
-- [ ] Add `src/lib/firstVisit.ts` with the marker cookie, and set the marker at `/start` and whenever a session is created (S2, S3). Done when: `startRoute.test.ts` shows the marker set for 400 days, a redirect to the relative address `/` and no caching; `session-route-success.test.ts` shows every new session sets the marker, and `session-route.test.ts` that a refused one doesn't.
-- [ ] Change the app's own description (`app.tagline` in `en.json`) to "An espresso journal for people who make coffee at home." Done when: no page's description says that Tare learns a palate. *Claude's recommendation, not yet confirmed by the product manager: point it out in the pull request, so it can be changed or dropped.*
+- [x] Show the approved screen at `/welcome`, with its button's address passed in (S1, S2). Done when: `welcomePage.test.ts` shows the page's own title and description; `LandingScreen` stories show both buttons, when to choose something else and the three starting steps.
+- [x] Add `src/lib/firstVisit.ts` with the marker cookie, and set the marker at `/start` and whenever a session is created (S2, S3). Done when: `startRoute.test.ts` shows the marker set for 400 days, a redirect to the relative address `/` and no caching; `session-route-success.test.ts` shows every new session sets the marker, and `session-route.test.ts` that a refused one doesn't.
+- [x] Change the app's own description (`app.tagline` in `en.json`) to "An espresso journal for people who make coffee at home." Done when: no page's description says that Tare learns a palate. *Confirmed by the product manager on 2026-12-31.*
 
 Whole wave: a browser run against a production build opens `/welcome` with and without the marker, with no request to Firebase or `/api/session`, then presses the button and reaches the start screen at `/`.
 
-**Then, the product manager:** show `/welcome` to two people who don't know Tare. After only the headline and the line under it, ask what it is. It passes if both say, in their own words, that it's for keeping track of espresso and getting it closer to their taste. If not, reword before wave 2.
+**Decided on 2026-12-31:** the product manager chose to go straight to everyone new, so wave 2 follows once this is merged, without first showing `/welcome` to two people.
 
 ## Wave 2: Make it the first thing new visitors see
 

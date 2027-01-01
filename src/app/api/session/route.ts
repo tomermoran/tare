@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { db } from "@/db/client";
+import { startedCookie } from "@/lib/firstVisit";
 import { ensureAccount } from "@/server/auth/bootstrap";
 import { adminAuth } from "@/server/auth/firebase-admin";
 import { SESSION_COOKIE, SESSION_MAX_AGE_MS } from "@/server/auth/session";
@@ -40,5 +41,7 @@ export async function POST(request: Request) {
     path: "/",
     maxAge: SESSION_MAX_AGE_MS / 1000,
   });
+  // Outlives the session, so coming back after it ends isn't a first visit.
+  response.cookies.set(startedCookie());
   return response;
 }

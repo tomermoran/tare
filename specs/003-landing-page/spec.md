@@ -78,8 +78,6 @@ seven do the first, and Degas, Brewmie and Espresso Metrix mention the second.
 
 ## Open questions
 
-- The app's own description still says it "learns your palate", which is planned
-  for release 2. The landing page doesn't repeat it. Should the app's change too?
-  Planned for wave 1 as "An espresso journal for people who make coffee at home.",
-  on Claude's recommendation; the product manager confirms or changes it when
-  reviewing that pull request.
+None. The app's own description no longer says it "learns your palate", which is
+planned for release 2. It became "An espresso journal for people who make coffee
+at home.", confirmed by the product manager on 2026-12-31.
