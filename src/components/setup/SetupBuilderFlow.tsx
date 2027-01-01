@@ -12,6 +12,7 @@ import type { HardwareKind } from "@/domain/capabilities";
 import { matchSetup, SETUP_KINDS } from "@/domain/setup";
 import { closestSetup } from "@/domain/closestSetup";
 import { returnWithSelection, withReturnTo } from "@/lib/returnTo";
+import { reachServer } from "@/lib/actionResult";
 import { resolveSetupAction } from "@/server/actions/setups";
 import { ADD_PART_PATH, BUILDER_PATH, SETUP_PATH } from "@/lib/setupRoutes";
 
@@ -113,7 +114,7 @@ export function SetupBuilderFlow({
     }
     setMissing([]);
     setState("saving");
-    const result = await resolveSetupAction({ partIds: ids, name: match?.kind === "new" ? name : undefined });
+    const result = await reachServer(resolveSetupAction({ partIds: ids, name: match?.kind === "new" ? name : undefined }));
     if (result.ok) return done(result.data.id);
     if (result.error === "missingParts") {
       setMissing([...result.missing, ...result.extra]);

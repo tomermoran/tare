@@ -19,6 +19,7 @@ import {
 } from "@/domain/capabilityQuestions";
 import { completeUrl, normalizeUrl } from "@/domain/url";
 import { returnWithSelection } from "@/lib/returnTo";
+import { reachServer } from "@/lib/actionResult";
 import { createHardwareEntryAction } from "@/server/actions/catalog";
 import type { CatalogMatch } from "@/server/dal/catalogAdd";
 import { BasketQuestions, CapabilitySection } from "./BasketQuestions";
@@ -131,18 +132,11 @@ export function HardwareAddFlow({
     if (Object.keys(next).length) return;
 
     setState("saving");
-    let result: Awaited<ReturnType<typeof createHardwareEntryAction>>;
-    try {
-      result = await createHardwareEntryAction({
-        maker: makerId === NEW_MAKER ? { name: makerName, url: completeUrl(makerUrl) } : { id: makerId! },
-        model: { name, kind, url: completeUrl(url), capabilities: capabilitiesFor(kind) },
-        ...extras.input,
-      });
-    } catch {
-      // The request itself failed, e.g. offline.
-      setState("failed");
-      return;
-    }
+    const result = await reachServer(createHardwareEntryAction({
+      maker: makerId === NEW_MAKER ? { name: makerName, url: completeUrl(makerUrl) } : { id: makerId! },
+      model: { name, kind, url: completeUrl(url), capabilities: capabilitiesFor(kind) },
+      ...extras.input,
+    }));
     if (result.ok) return backWith(result.data.id);
     setState("idle");
     if (result.error === "duplicate") return setDuplicate(result.match);

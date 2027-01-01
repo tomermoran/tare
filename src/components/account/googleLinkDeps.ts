@@ -1,4 +1,5 @@
 import { completeLinkRedirect, linkGoogle, switchToHistory } from "@/lib/firebase/google";
+import { reachServer } from "@/lib/actionResult";
 import { canSwitchHistoryAction } from "@/server/actions/account";
 import type { GoogleLinkDeps } from "./useGoogleLink";
 
@@ -7,7 +8,7 @@ export const googleLinkDeps: GoogleLinkDeps = {
   link: () => linkGoogle(),
   completeRedirect: completeLinkRedirect,
   canSwitch: async () => {
-    const result = await canSwitchHistoryAction();
+    const result = await reachServer(canSwitchHistoryAction());
     return result.ok ? result.data : null;
   },
   switchTo: switchToHistory,

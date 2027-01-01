@@ -15,6 +15,7 @@ import type { Tasting } from "@/domain/tasting";
 import { dismissSuggestion } from "@/lib/dismissals";
 import { fixHref } from "@/lib/fixRoutes";
 import { partHref } from "@/lib/setupRoutes";
+import { reachServer } from "@/lib/actionResult";
 import { saveOffAnswersAction } from "@/server/actions/reaction";
 import type { OffContext } from "@/server/dal/reaction";
 import { OffSheet } from "./OffSheet";
@@ -55,7 +56,7 @@ export function OffFlow({ shotId, context, onClose }: { shotId: string; context:
     const tasting = changes(saved, answers);
     if (!Object.keys(tasting).length) return go();
     setState("saving");
-    const result = await saveOffAnswersAction(shotId, tasting);
+    const result = await reachServer(saveOffAnswersAction(shotId, tasting));
     if (result.ok) {
       setSaved(answers);
       setState("idle");

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ChipGroup } from "@/components/ui/ChipGroup/ChipGroup";
 import { Notice } from "@/components/ui/Notice/Notice";
 import type { Reaction } from "@/components/ui/PulledState/PulledState";
+import { reachServer } from "@/lib/actionResult";
 import { setReactionAction } from "@/server/actions/reaction";
 
 /**
@@ -23,7 +24,7 @@ export function ReactionChips({ shotId, initial }: { shotId: string; initial: Re
     const before = reaction;
     setReaction(next);
     setFailed(false);
-    const result = await setReactionAction(shotId, next);
+    const result = await reachServer(setReactionAction(shotId, next));
     if (!result.ok) {
       setReaction(before);
       setFailed(true);

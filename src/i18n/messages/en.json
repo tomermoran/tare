@@ -144,6 +144,8 @@
     "undone": "Shot removed",
     "pullFailed": "That shot wasn't logged. Nothing was recorded.",
     "undo": "Undo",
+    "undoFailed": "Couldn't undo. The shot is still logged.",
+    "setupFailed": "Couldn't change your setup. Nothing has changed.",
     "reactionLabel": "How was it?",
     "reactionGood": "Good",
     "reactionOff": "Off",

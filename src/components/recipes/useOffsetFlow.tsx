@@ -6,6 +6,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { drinkLabel, type DrinkKey } from "@/domain/drinkName";
 import { shiftWords } from "@/domain/offset";
 import { partHref } from "@/lib/setupRoutes";
+import { reachServer } from "@/lib/actionResult";
 import { confirmShiftAction, offsetProposalAction, previewShiftAction, setEventShiftAction } from "@/server/actions/maintenance";
 import type { EventDetail, ShiftPreview } from "@/server/dal/redial";
 import { OffsetSheet } from "./OffsetSheet";
@@ -59,7 +60,7 @@ export function useOffsetFlow({ onDone }: { onDone?: () => void } = {}): {
 
   const loadPreview = async (eventId: string, value: number, except: string | null, percent: number) => {
     const ask = ++asked.current;
-    const result = await previewShiftAction(eventId, value, except, percent);
+    const result = await reachServer(previewShiftAction(eventId, value, except, percent));
     // A later move of the wheel wins.
     if (ask === asked.current) setPreview(result.ok ? result.data : null);
   };
@@ -82,7 +83,7 @@ export function useOffsetFlow({ onDone }: { onDone?: () => void } = {}): {
 
   const afterPin = async (recipeId: string, opts: { redial?: boolean } = {}) => {
     setSaid(null);
-    const result = await offsetProposalAction(recipeId);
+    const result = await reachServer(offsetProposalAction(recipeId));
     if (!result.ok) {
       setSaid(t("offset.failed"));
       return onDone?.();
@@ -141,7 +142,7 @@ export function useOffsetFlow({ onDone }: { onDone?: () => void } = {}): {
     tried.current = { shift: value, stretch: percent };
     setState("saving");
     const result =
-      open.mode === "propose" ? await confirmShiftAction(open.eventId, value, open.recipeId, percent) : await setEventShiftAction(open.eventId, value, percent);
+      open.mode === "propose" ? await reachServer(confirmShiftAction(open.eventId, value, open.recipeId, percent)) : await reachServer(setEventShiftAction(open.eventId, value, percent));
     if (!result.ok) return setState("failed");
     setState("idle");
     finish(mode === "edit" ? t("offset.saved") : value === 0 && percent === 0 ? t("offset.declined") : t("offset.confirmed"));

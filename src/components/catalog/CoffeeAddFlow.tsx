@@ -10,6 +10,7 @@ import { labelOrigin, originChoices, parseOrigin } from "@/domain/origin";
 import { ROAST_LEVELS, type RoastLevel } from "@/domain/roast";
 import { completeUrl, normalizeUrl } from "@/domain/url";
 import { returnWithSelection } from "@/lib/returnTo";
+import { reachServer } from "@/lib/actionResult";
 import { createCoffeeEntryAction } from "@/server/actions/catalog";
 import type { CatalogMatch } from "@/server/dal/catalogAdd";
 import { CoffeeDetails, NOT_SURE } from "./CoffeeDetails";
@@ -114,24 +115,17 @@ export function CoffeeAddFlow({
     if (Object.keys(next).length) return;
 
     setState("saving");
-    let result: Awaited<ReturnType<typeof createCoffeeEntryAction>>;
-    try {
-      result = await createCoffeeEntryAction({
-        roaster: roasterId === NEW_ROASTER ? { name: roasterName, url: completeUrl(roasterUrl) } : { id: roasterId! },
-        bean: {
-          name,
-          url: completeUrl(url),
-          roastLevel: roast && roast !== NOT_SURE ? roast : undefined,
-          tastingNotes: notes.split(","),
-          origin,
-        },
-        ...extras.input,
-      });
-    } catch {
-      // The request itself failed, e.g. offline.
-      setState("failed");
-      return;
-    }
+    const result = await reachServer(createCoffeeEntryAction({
+      roaster: roasterId === NEW_ROASTER ? { name: roasterName, url: completeUrl(roasterUrl) } : { id: roasterId! },
+      bean: {
+        name,
+        url: completeUrl(url),
+        roastLevel: roast && roast !== NOT_SURE ? roast : undefined,
+        tastingNotes: notes.split(","),
+        origin,
+      },
+      ...extras.input,
+    }));
     if (result.ok) return backWith(result.data.id);
     setState("idle");
     if (result.error === "duplicate") return setDuplicate(result.match);

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { reachServer } from "@/lib/actionResult";
 import { createFirstSetupAction } from "@/server/actions/setups";
 import { SetupOfferCard } from "./SetupCards";
 
@@ -39,7 +40,7 @@ export function SetupOffer({
     }
     setBusy(true);
     setFailed(false);
-    const result = await createFirstSetupAction();
+    const result = await reachServer(createFirstSetupAction());
     setBusy(false);
     if (!result.ok && result.error !== "missingParts") {
       setFailed(true);

@@ -8,6 +8,7 @@ import { useUnsavedChanges } from "@/components/task/useUnsavedChanges";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/drafts";
 import { returnWithSelection, withReturnTo } from "@/lib/returnTo";
 import { decimalSeparator, parseDecimal, unitSymbol } from "@/lib/units";
+import { reachServer } from "@/lib/actionResult";
 import { addBagAction } from "@/server/actions/bags";
 
 /*
@@ -106,7 +107,7 @@ export function AddBagFlow({
     setMissing(lacking);
     if (lacking.coffee || lacking.weight) return;
     setState("saving");
-    const result = await addBagAction({
+    const result = await reachServer(addBagAction({
       beanId: draft.coffee!.id,
       bagWeight: grams!,
       roastDate: fields.roastDate,
@@ -114,7 +115,7 @@ export function AddBagFlow({
       bestBefore: fields.bestBefore,
       lotCode: fields.lotCode,
       purchasedAt: fields.purchasedAt,
-    });
+    }));
     if (!result.ok) {
       if (result.error === "weightRequired") {
         setMissing({ coffee: false, weight: true });

@@ -1,7 +1,8 @@
 /*
  * Local ESLint rules that enforce the project rules in CLAUDE.md:
- * logical CSS only, design tokens instead of hex or raw grey steps, and no
- * hardcoded user-facing strings in JSX.
+ * logical CSS only, design tokens instead of hex or raw grey steps, no
+ * hardcoded user-facing strings in JSX, and server actions called through
+ * reachServer.
  */
 
 // --- Logical CSS ------------------------------------------------------------
@@ -183,6 +184,37 @@ const noJsxStrings = {
   },
 };
 
+// --- Server actions that can't reach the server ------------------------------
+
+const ACTIONS = /^@\/server\/actions\//;
+
+const reachServer = {
+  meta: {
+    type: "problem",
+    docs: { description: "A server action called from the browser throws when the request fails, so it goes through reachServer." },
+    messages: { bare: "'{{name}}' throws when it can't reach the server. Call it as reachServer({{name}}(…)) from @/lib/actionResult." },
+    schema: [],
+  },
+  create(context) {
+    const isReached = (call) =>
+      call?.type === "CallExpression" && call.callee.type === "Identifier" && call.callee.name === "reachServer";
+    return {
+      ImportDeclaration(node) {
+        if (!ACTIONS.test(node.source.value) || node.importKind === "type") return;
+        for (const variable of context.sourceCode.getDeclaredVariables(node)) {
+          for (const { identifier } of variable.references) {
+            const call = identifier.parent;
+            // Types only, such as an error type or typeof someAction.
+            if (call.type === "TSTypeReference" || call.type === "TSTypeQuery") continue;
+            const called = call.type === "CallExpression" && call.callee === identifier;
+            if (!called || !isReached(call.parent)) context.report({ node: identifier, messageId: "bare", data: { name: variable.name } });
+          }
+        }
+      },
+    };
+  },
+};
+
 const plugin = {
   meta: { name: "eslint-plugin-tare" },
   rules: {
@@ -190,6 +222,7 @@ const plugin = {
     "no-hex-colors": noHexColors,
     "no-raw-grey": noRawGrey,
     "no-jsx-strings": noJsxStrings,
+    "reach-server": reachServer,
   },
 };
 

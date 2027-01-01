@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import type { ComponentProps } from "react";
+import { reachServer } from "@/lib/actionResult";
 import { removeBagRecipeAction } from "@/server/actions/recipes";
 import { BagRecipes } from "./BagRecipes";
 
@@ -19,7 +20,7 @@ export function BagRecipesLive({ batchId, ...props }: Omit<ComponentProps<typeof
         labels: removeLabels,
         onRemove: async (row) => {
           if (!row.setupId || !row.drinkTypeId) return false;
-          const result = await removeBagRecipeAction({ batchId, setupId: row.setupId, drinkTypeId: row.drinkTypeId });
+          const result = await reachServer(removeBagRecipeAction({ batchId, setupId: row.setupId, drinkTypeId: row.drinkTypeId }));
           if (result.ok) router.refresh();
           return result.ok;
         },

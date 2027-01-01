@@ -3,7 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { milkLabel } from "@/domain/milkName";
-import type { ActionResult } from "@/lib/actionResult";
+import { reachServer, type ActionResult } from "@/lib/actionResult";
 import { msToSeconds } from "@/lib/units";
 import { pinEnteredRecipeAction, pinFromShotAction, pinPreviewAction, enteredPinPreviewAction } from "@/server/actions/recipes";
 import type { EnteredRecipe, PinPreview, PinScope, RecipeField, RecipeValues } from "@/server/dal/recipes";
@@ -128,7 +128,7 @@ export function usePinFlow({
     if (!source) return;
     setState("saving");
     const chosen = preview?.scope.offered ? scope : "bean";
-    const result = source.kind === "shot" ? await pinFromShotAction(source.shotId, chosen) : await pinEnteredRecipeAction(source.input, chosen);
+    const result = source.kind === "shot" ? await reachServer(pinFromShotAction(source.shotId, chosen)) : await reachServer(pinEnteredRecipeAction(source.input, chosen));
     if (!result.ok) return setState("failed");
     close();
     setSaid(t(chosen === "batch" ? "recipe.pinnedBag" : "recipe.pinned"));
@@ -202,8 +202,8 @@ export function usePinFlow({
   );
 
   return {
-    pinShot: (shotId) => open({ kind: "shot", shotId }, () => pinPreviewAction(shotId)),
-    pinEntered: (input) => open({ kind: "entered", input }, () => enteredPinPreviewAction(input)),
+    pinShot: (shotId) => open({ kind: "shot", shotId }, () => reachServer(pinPreviewAction(shotId))),
+    pinEntered: (input) => open({ kind: "entered", input }, () => reachServer(enteredPinPreviewAction(input))),
     sheet: (
       <>
         {pinSheet}

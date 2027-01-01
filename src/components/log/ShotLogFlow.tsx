@@ -23,6 +23,7 @@ import type { GrindTrailView } from "@/lib/grindTrail";
 import { GrindReasonLine, GrindTrailSheet } from "@/components/recipes/GrindTrailSheet";
 import { BUILDER_PATH, changePartHref, partHref } from "@/lib/setupRoutes";
 import type { HardwareKind } from "@/domain/capabilities";
+import { reachServer } from "@/lib/actionResult";
 import { saveMeasuredShotAction } from "@/server/actions/shots";
 
 /*
@@ -305,7 +306,7 @@ export function ShotLogFlow({
     if (!draft.portionId || !draft.drinkId) return setMissing("coffee");
     setMissing(null);
     setState("saving");
-    const result = await saveMeasuredShotAction({
+    const result = await reachServer(saveMeasuredShotAction({
       setupId: draft.setupId,
       drinkTypeId: draft.drinkId,
       portionId: draft.portionId,
@@ -318,7 +319,7 @@ export function ShotLogFlow({
       ...(startMilk && draft.milkTypeId
         ? { milkTypeId: draft.milkTypeId, milkMl: draft.values.milk ?? startMilk.ml }
         : { milkTypeId: null, milkMl: null }),
-    });
+    }));
     if (!result.ok) {
       // Values stay as they are, so trying again sends the same shot (AC 4).
       setState(result.error === "portionFinished" ? "portionFinished" : "failed");

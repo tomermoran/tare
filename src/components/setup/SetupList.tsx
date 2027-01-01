@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, buttonClass } from "@/components/ui/Button/Button";
 import { Notice } from "@/components/ui/Notice/Notice";
+import { reachServer } from "@/lib/actionResult";
 import { chooseSetupAction, renameSetupAction } from "@/server/actions/setups";
 import { SetupCard } from "./SetupCards";
 import { SetupRenameSheet } from "./SetupRenameSheet";
@@ -60,7 +61,7 @@ export function SetupList({ items, labels }: { items: SetupListItem[]; labels: S
   const use = async (id: string) => {
     setBusy(id);
     setFailed(null);
-    const result = await chooseSetupAction(id);
+    const result = await reachServer(chooseSetupAction(id));
     setBusy(null);
     if (!result.ok) {
       setFailed(id);
@@ -78,7 +79,7 @@ export function SetupList({ items, labels }: { items: SetupListItem[]; labels: S
   const saveName = async () => {
     if (!renaming) return;
     setRenameState("saving");
-    const result = await renameSetupAction({ id: renaming.id, name: draft });
+    const result = await reachServer(renameSetupAction({ id: renaming.id, name: draft }));
     if (!result.ok) {
       setRenameState("failed");
       return;

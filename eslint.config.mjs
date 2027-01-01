@@ -19,6 +19,7 @@ const eslintConfig = defineConfig([
       "tare/no-hex-colors": "error",
       "tare/no-raw-grey": "error",
       "tare/no-jsx-strings": "error",
+      "tare/reach-server": "error",
     },
   },
   // Override default ignores of eslint-config-next.
