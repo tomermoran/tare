@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button/Button";
+import { reachServer } from "@/lib/actionResult";
 import { updateBagRoastDateAction } from "@/server/actions/bags";
 import { DateSheet } from "./PortionSheets";
 
@@ -20,7 +21,7 @@ export function BagClock({ batchId, label, unknown, today }: { batchId: string; 
 
   const save = async () => {
     setState("saving");
-    const result = await updateBagRoastDateAction(batchId, day);
+    const result = await reachServer(updateBagRoastDateAction(batchId, day));
     if (!result.ok) return setState("failed");
     setState("idle");
     setOpen(false);

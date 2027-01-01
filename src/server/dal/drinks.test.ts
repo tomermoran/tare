@@ -244,4 +244,11 @@ describe("the usual milk amount (STORY-02-05-06)", () => {
     await setUsualMilk(latte(), 0, label);
     expect((await listDrinks())[1].typicalMilkMl).toBe(0);
   });
+
+  it("saves a drink whose amount isn't in tens, like the starter macchiato, when the amount is left alone", async () => {
+    await db().update(drinkTypes).set({ typicalMilkMl: 15 }).where(eq(drinkTypes.id, latte()));
+    await updateDrink(latte(), { name: "Spotted", hidden: true, typicalMilkMl: 15 }, label);
+    expect((await listDrinks())[1]).toMatchObject({ name: "Spotted", hidden: true, typicalMilkMl: 15 });
+    await expect(setUsualMilk(latte(), 25, label)).rejects.toBeInstanceOf(InvalidUsualMilkError);
+  });
 });

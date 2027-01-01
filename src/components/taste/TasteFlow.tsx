@@ -12,6 +12,7 @@ import { dialInFromShotHref } from "@/lib/fixRoutes";
 import type { TasteTag } from "@/domain/taste";
 import type { Tasting } from "@/domain/tasting";
 import { shotWarnings } from "@/domain/shotWarnings";
+import { reachServer } from "@/lib/actionResult";
 import { saveTastingAction } from "@/server/actions/shots";
 import { usePinFlow } from "@/components/recipes/usePinFlow";
 import { ShotWarnings } from "@/components/shot/ShotWarnings";
@@ -84,6 +85,8 @@ export function TasteFlow({
   const pin = usePinFlow({ title: pinTitle, redial });
   const [state, setState] = useState<"idle" | "saving" | "failed">("idle");
   const pending = useRef<() => void>(() => {});
+  // Which save failed: pinning stays on the screen, so its retry mustn't leave it.
+  const pinning = useRef(false);
   const guarded = useRef(false);
   const leaving = useRef(false);
 
@@ -105,9 +108,10 @@ export function TasteFlow({
 
   const saveThen = async (go: () => void) => {
     pending.current = go;
+    pinning.current = false;
     if (!dirty) return leave(go);
     setState("saving");
-    const result = await saveTastingAction(shotId, tasting);
+    const result = await reachServer(saveTastingAction(shotId, tasting));
     if (result.ok) return leave(go);
     // The shot itself is saved; keep the choices and let the user decide.
     if (!guarded.current) {
@@ -121,9 +125,10 @@ export function TasteFlow({
   const saveThenPin = async () => {
     if (dirty) {
       setState("saving");
-      const result = await saveTastingAction(shotId, tasting);
+      const result = await reachServer(saveTastingAction(shotId, tasting));
       if (!result.ok) {
-        pending.current = () => void pin.pinShot(shotId);
+        pending.current = toLeaveTo;
+        pinning.current = true;
         return setState("failed");
       }
       setSaved(answers);
@@ -212,7 +217,7 @@ export function TasteFlow({
         status={pin.status}
         state={state}
         onClose={() => void saveThen(toLeaveTo)}
-        onRetry={() => void saveThen(pending.current)}
+        onRetry={() => void (pinning.current ? saveThenPin() : saveThen(pending.current))}
         onLeaveWithout={() => leave(pending.current)}
       />
       {pin.sheet}

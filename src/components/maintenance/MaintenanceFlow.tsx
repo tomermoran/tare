@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { MaintenanceSection, type MaintenanceRow } from "@/components/screens/UnitScreen/MaintenanceSection";
 import { canRecalibrate, MAINTENANCE_KINDS, recalibrationDefault, type MaintenanceKind } from "@/domain/maintenance";
+import { reachServer } from "@/lib/actionResult";
 import { addMaintenanceAction, getEventAction } from "@/server/actions/maintenance";
 import { useOffsetFlow } from "@/components/recipes/useOffsetFlow";
 import type { RedialState } from "@/domain/redial";
@@ -55,7 +56,7 @@ export function MaintenanceFlow({
   // A grinder event that can have a shift opens SH-OFFSET (STORY-04-03-05 AC 1, AC 2, AC 4, AC 5).
   const openEvent = async (id: string) => {
     setOpening("idle");
-    const result = await getEventAction(id);
+    const result = await reachServer(getEventAction(id));
     if (!result.ok) return setOpening("failed");
     offset.edit(result.data, {
       onRedial: redial?.options.length ? () => setPicking("redial") : undefined,
@@ -99,12 +100,12 @@ export function MaintenanceFlow({
   const save = async () => {
     if (!draft.kind) return;
     setState("saving");
-    const result = await addMaintenanceAction(partId, {
+    const result = await reachServer(addMaintenanceAction(partId, {
       kind: draft.kind,
       ...(draft.day !== today && { day: draft.day }),
       note: draft.note || null,
       ...(grinder && { isRecalibration: recalibration }),
-    });
+    }));
     if (!result.ok) return setState("failed");
     setState("idle");
     setOpen(false);

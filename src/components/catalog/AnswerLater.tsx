@@ -12,6 +12,7 @@ import {
   grinderFromAnswers,
   machineFromAnswers,
 } from "@/domain/capabilityQuestions";
+import { reachServer } from "@/lib/actionResult";
 import { updateModelCapabilitiesAction } from "@/server/actions/catalog";
 import { BasketQuestions } from "./BasketQuestions";
 import { CapabilityEditSheet } from "./CapabilityEditSheet";
@@ -46,7 +47,7 @@ export function AnswerLater({ hardwareId, kind, capabilities }: { hardwareId: st
     setState("saving");
     const next =
       kind === "machine" ? machineFromAnswers(answers.machine) : kind === "grinder" ? grinderFromAnswers(answers.grinder) : { dose: doseFromAnswer(answers.dose) };
-    const result = await updateModelCapabilitiesAction({ hardwareId, capabilities: next });
+    const result = await reachServer(updateModelCapabilitiesAction({ hardwareId, capabilities: next }));
     if (!result.ok) return setState("failed");
     setState("idle");
     setOpen(false);

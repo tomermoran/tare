@@ -9,8 +9,15 @@ import { googleLinkDeps } from "@/components/account/googleLinkDeps";
 import type { GoogleLinkDeps } from "@/components/account/useGoogleLink";
 import { ProfileScreen, type ProfileLabels } from "@/components/screens/ProfileScreen/ProfileScreen";
 import { Button } from "@/components/ui/Button/Button";
+import { reachServer } from "@/lib/actionResult";
 import { leaveHouseholdAction } from "@/server/actions/leaving";
 import { renamePersonaAction, type ProfileFormState } from "@/server/actions/profile";
+
+/** A save that can't reach the server fails like any other; thrown, it would replace the page. */
+async function rename(prev: ProfileFormState, form: FormData): Promise<ProfileFormState> {
+  const result = await reachServer(renamePersonaAction(prev, form));
+  return "ok" in result ? { name: prev.name, status: "failed", error: result.error } : result;
+}
 
 /**
  * SCR-PROFILE, wired: renaming goes through useActionState. The field is
@@ -49,7 +56,7 @@ export function ProfileFlow({
 
   const confirmLeave = async () => {
     setLeaving({ busy: true, failed: false, alone: false });
-    const result = await leaveHouseholdAction();
+    const result = await reachServer(leaveHouseholdAction());
     if (!result.ok) return setLeaving({ busy: false, failed: result.error !== "alone", alone: result.error === "alone" });
     try {
       sessionStorage.setItem(LEFT_FLAG, "1");
@@ -59,7 +66,7 @@ export function ProfileFlow({
     router.replace("/");
     router.refresh();
   };
-  const [state, action, pending] = useActionState<ProfileFormState, FormData>(renamePersonaAction, {
+  const [state, action, pending] = useActionState<ProfileFormState, FormData>(rename, {
     name: initialName,
     status: "idle",
   });

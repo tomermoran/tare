@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { NoSessionError } from "@/server/auth/session-shared";
 import { NotFoundError } from "@/server/dal/scope";
-import { fail, ok, runAction } from "./actionResult";
+import { fail, ok, reachServer, runAction } from "./actionResult";
 
 describe("runAction", () => {
   it("wraps a result", async () => {
@@ -29,5 +29,16 @@ describe("runAction", () => {
     expect(result).toEqual(fail("saveFailed"));
     expect(JSON.stringify(result)).not.toContain("SQLITE");
     log.mockRestore();
+  });
+});
+
+describe("reachServer", () => {
+  it("passes on whatever the action answered", async () => {
+    await expect(reachServer(Promise.resolve(ok(42)))).resolves.toEqual(ok(42));
+    await expect(reachServer(Promise.resolve(fail("notFound")))).resolves.toEqual(fail("notFound"));
+  });
+
+  it("turns a request that never got an answer into a failed save", async () => {
+    await expect(reachServer(Promise.reject(new TypeError("Failed to fetch")))).resolves.toEqual(fail("saveFailed"));
   });
 });

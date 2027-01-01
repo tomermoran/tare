@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ListScreen } from "@/components/screens/ListScreen/ListScreen";
 import { Notice } from "@/components/ui/Notice/Notice";
 import { milkLabel, type MilkKey } from "@/domain/milkName";
+import { reachServer } from "@/lib/actionResult";
 import { addMilkAction, moveMilkAction, saveMilkAction, type ListError } from "@/server/actions/lists";
 import type { ListMilk } from "@/server/dal/milks";
 import { MilkSheet, type MilkSheetError, type MilkSheetValues } from "./MilkSheet";
@@ -45,7 +46,7 @@ export function MilksFlow({ milks, backHref }: { milks: ListMilk[]; backHref: st
     setList(next);
     setMoveFailed(null);
     setSaid(t("milkList.moved", { name: nameOf(before[from]), position: to + 1, count: next.length }));
-    const result = await moveMilkAction(id, to);
+    const result = await reachServer(moveMilkAction(id, to));
     if (!result.ok) {
       setList(before);
       setMoveFailed({ id, to });
@@ -59,8 +60,8 @@ export function MilksFlow({ milks, backHref }: { milks: ListMilk[]; backHref: st
     if (!editing) return;
     setEditing({ ...editing, busy: true, error: null });
     const result = editing.id
-      ? await saveMilkAction(editing.id, { name: values.name, hidden: values.hidden })
-      : await addMilkAction({ name: values.name ?? "", kind: values.kind });
+      ? await reachServer(saveMilkAction(editing.id, { name: values.name, hidden: values.hidden }))
+      : await reachServer(addMilkAction({ name: values.name ?? "", kind: values.kind }));
     if (!result.ok) return setEditing({ ...editing, busy: false, error: sheetError(result.error) });
     setEditing(null);
     router.refresh();

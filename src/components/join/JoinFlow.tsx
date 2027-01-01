@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { JOINED_FLAG } from "@/components/home/SwitchedNote";
 import { JoinScreen, type JoinView } from "@/components/screens/JoinScreen/JoinScreen";
 import { onPageRestored } from "@/lib/onPageRestored";
+import { reachServer } from "@/lib/actionResult";
 import { checkJoinableAction, claimInviteAction } from "@/server/actions/joining";
 
 /** Set across Google's redirect, so the return finishes signing in. */
@@ -36,7 +37,7 @@ export function JoinFlow({ token, view: initial, name = "" }: { token: string; v
   };
 
   const afterSignIn = async () => {
-    const result = await checkJoinableAction(token);
+    const result = await reachServer(checkJoinableAction(token));
     if (!result.ok) return setView(result.error === "invalid" ? { kind: "invalid" } : { ...landing, failure: t("join.failed") });
     if (result.data === "invalid") return setView({ kind: "invalid" });
     if (result.data === "hasHistory") return setView({ ...landing, blocked: t("join.hasHistory") });
@@ -90,7 +91,7 @@ export function JoinFlow({ token, view: initial, name = "" }: { token: string; v
 
   const confirm = async () => {
     setView({ kind: "confirm", claim, busy: true });
-    const result = await claimInviteAction(token);
+    const result = await reachServer(claimInviteAction(token));
     if (result.ok) {
       try {
         sessionStorage.setItem(JOINED_FLAG, "1");

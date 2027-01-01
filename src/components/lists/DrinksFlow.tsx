@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ListScreen } from "@/components/screens/ListScreen/ListScreen";
 import { Notice } from "@/components/ui/Notice/Notice";
 import { drinkLabel, type DrinkKey } from "@/domain/drinkName";
+import { reachServer } from "@/lib/actionResult";
 import { addDrinkAction, moveDrinkAction, saveDrinkAction, type ListError } from "@/server/actions/lists";
 import type { ListDrink } from "@/server/dal/drinks";
 import { DrinkSheet, type DrinkSheetError, type DrinkSheetValues } from "./DrinkSheet";
@@ -47,7 +48,7 @@ export function DrinksFlow({ drinks, backHref }: { drinks: ListDrink[]; backHref
     setList(next);
     setMoveFailed(null);
     setSaid(t("drinkList.moved", { name: nameOf(before[from]), position: to + 1, count: next.length }));
-    const result = await moveDrinkAction(id, to);
+    const result = await reachServer(moveDrinkAction(id, to));
     if (!result.ok) {
       setList(before);
       setMoveFailed({ id, to });
@@ -61,12 +62,12 @@ export function DrinksFlow({ drinks, backHref }: { drinks: ListDrink[]; backHref
     if (!editing) return;
     setEditing({ ...editing, busy: true, error: null });
     const result = editing.id
-      ? await saveDrinkAction(editing.id, {
+      ? await reachServer(saveDrinkAction(editing.id, {
           name: values.name,
           hidden: values.hidden,
           typicalMilkMl: values.hasMilk && values.typicalMilkMl !== null ? values.typicalMilkMl : undefined,
-        })
-      : await addDrinkAction({ name: values.name ?? "", hasMilk: values.hasMilk, typicalMilkMl: values.typicalMilkMl ?? undefined });
+        }))
+      : await reachServer(addDrinkAction({ name: values.name ?? "", hasMilk: values.hasMilk, typicalMilkMl: values.typicalMilkMl ?? undefined }));
     if (!result.ok) return setEditing({ ...editing, busy: false, error: sheetError(result.error) });
     setEditing(null);
     router.refresh();

@@ -123,6 +123,8 @@ describe("getRedialStart (TASK-04-03-04-BE2)", () => {
     const id = await event(5);
     const s = await getRedialStart(id, recipeId);
     expect(s).toMatchObject({ setupId: k.setup.id, start: { grind: 22 }, applied: { grind: 22 }, grindAdjustment: null, redialEventId: id, suggestion: null });
+    // The log looks up each other setup's recipe for this coffee with it.
+    expect(s.recipeBeanId).toBe(k.bean.id);
   });
 
   it("refuses a recipe that isn't a candidate", async () => {

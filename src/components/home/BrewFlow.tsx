@@ -13,6 +13,7 @@ import { clearBrewChoice, saveBrewChoice, touchBrewChoice } from "@/lib/brewChoi
 import { rememberBrewSelection } from "@/lib/brewSelection";
 import { isSuggestionDismissed } from "@/lib/dismissals";
 import { dialInHref, fixHref } from "@/lib/fixRoutes";
+import { reachServer } from "@/lib/actionResult";
 import { portionChoicesAction, pullShotAction, undoPullAction } from "@/server/actions/pull";
 import { getOffContextAction, setReactionAction } from "@/server/actions/reaction";
 import { chooseSetupAction } from "@/server/actions/setups";
@@ -60,7 +61,7 @@ export const UNDO_MS = 8_000;
 /** The card returns to its normal state after this long (design 2.3). */
 export const PULLED_MS = 30_000;
 
-type Pulled = { shotId: string | null; undo: boolean; sweetened?: boolean; reaction?: Reaction | null; reactionFailed?: Reaction };
+type Pulled = { shotId: string | null; undo: boolean; sweetened?: boolean; reaction?: Reaction | null; reactionFailed?: Reaction; undoFailed?: boolean };
 /** Which bag: for a pull, or for a dial-in that opens the log with it. */
 type Choosing = { portions: PortionChoice[]; dialIn?: DialInAction } | null;
 
@@ -121,6 +122,8 @@ export function BrewFlow({
   const [pulled, setPulled] = useState<Pulled | null>(null);
   const [choosing, setChoosing] = useState<Choosing>(null);
   const [failed, setFailed] = useState(false);
+  // The setup that couldn't be made current, to try again.
+  const [setupFailed, setSetupFailed] = useState<string | null>(null);
   const [said, setSaid] = useState("");
   const [off, setOff] = useState<{ shotId: string; context: OffContext } | null>(null);
   const [dismissedShot, setDismissedShot] = useState<string | null>(null);
@@ -179,9 +182,13 @@ export function BrewFlow({
   const choose = async (field: Field, id: string) => {
     setPicking(null);
     setPulled(null);
+    setSetupFailed(null);
     if (field === "setup") {
       // A setup is physical, so choosing one makes it current (DQ-18).
-      if (id !== setupId) await chooseSetupAction(id);
+      if (id !== setupId) {
+        const result = await reachServer(chooseSetupAction(id));
+        if (!result.ok) return setSetupFailed(id);
+      }
     } else {
       saveBrewChoice(field === "drink" ? { drinkId: id } : { beanId: id });
     }
@@ -193,11 +200,12 @@ export function BrewFlow({
     busy.current = true;
     clientId.current ??= crypto.randomUUID();
     setFailed(false);
+    setSetupFailed(null);
     setChoosing(null);
     // Optimistic: the buttons give way at once (AC 1, AC 4).
     setPulled({ shotId: null, undo: true });
     setSaid(t("home.pulled"));
-    const result = await pullShotAction({ clientId: clientId.current, ...pull, portionId, useRecipeGrind: !!grind && useRecipeGrind });
+    const result = await reachServer(pullShotAction({ clientId: clientId.current, ...pull, portionId, useRecipeGrind: !!grind && useRecipeGrind }));
     busy.current = false;
     if (!result.ok) {
       setPulled(null);
@@ -225,9 +233,11 @@ export function BrewFlow({
   const undo = async () => {
     const shotId = pulled?.shotId;
     if (!shotId) return;
-    const result = await undoPullAction(shotId);
+    setPulled((p) => p && { ...p, undoFailed: false });
+    const result = await reachServer(undoPullAction(shotId));
     if (!result.ok) {
-      setPulled((p) => p && { ...p, undo: false });
+      // The shot stays, and so does undo for the rest of its window.
+      setPulled((p) => p && { ...p, undoFailed: true });
       return;
     }
     setPulled(null);
@@ -240,15 +250,15 @@ export function BrewFlow({
     const shotId = pulled?.shotId;
     if (!shotId) return;
     const before = pulled.reaction ?? null;
-    setPulled((p) => p && { ...p, reaction, reactionFailed: undefined });
-    const result = await setReactionAction(shotId, reaction);
+    setPulled((p) => p && { ...p, reaction, reactionFailed: undefined, undoFailed: false });
+    const result = await reachServer(setReactionAction(shotId, reaction));
     if (!result.ok) {
       // Not recorded: the chip goes back, and off can still go on to the fix (AC 5).
       setPulled((p) => p && { ...p, reaction: before, reactionFailed: reaction });
       return;
     }
     if (reaction !== "off") return;
-    const context = await getOffContextAction(shotId);
+    const context = await reachServer(getOffContextAction(shotId));
     if (context.ok) setOff({ shotId, context: context.data });
     else router.push(fixHref(shotId));
   };
@@ -258,7 +268,7 @@ export function BrewFlow({
     const open = (portionId: string | null) =>
       router.push(dialInHref({ drinkId: a.drinkId, beanId: a.beanId, portionId, suggested: suggestedFor(a) }));
     if (a.portionId) return open(a.portionId);
-    const choices = await portionChoicesAction(a.beanId);
+    const choices = await reachServer(portionChoicesAction(a.beanId));
     // Unknown: let the log choose, as it would for a new shot.
     if (!choices.ok) return open(null);
     setChoosing({ portions: choices.data, dialIn: a });
@@ -317,7 +327,9 @@ export function BrewFlow({
                 reaction={pulled.reaction ?? null}
                 onReaction={pulled.shotId ? (r) => void react(r) : undefined}
                 notice={
-                  pulled.reactionFailed && (
+                  pulled.undoFailed ? (
+                    <Notice>{t("home.undoFailed")}</Notice>
+                  ) : pulled.reactionFailed && (
                     <Notice
                       action={
                         pulled.reactionFailed === "off" && pulled.shotId
@@ -334,6 +346,9 @@ export function BrewFlow({
               <>
                 {failed && (
                   <Notice action={{ label: t("actions.retry"), onClick: () => void doPull() }}>{t("home.pullFailed")}</Notice>
+                )}
+                {setupFailed && (
+                  <Notice action={{ label: t("actions.retry"), onClick: () => void choose("setup", setupFailed) }}>{t("home.setupFailed")}</Notice>
                 )}
                 {action(primary, "primary")}
                 {secondary && action(secondary, "ghost")}

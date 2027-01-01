@@ -19,6 +19,7 @@ import type { Prep } from "@/domain/prep";
 import { shotWarnings } from "@/domain/shotWarnings";
 import type { Tasting } from "@/domain/tasting";
 import { secondsToMs } from "@/lib/units";
+import { reachServer } from "@/lib/actionResult";
 import { updateShotAction } from "@/server/actions/shots";
 import type { ShotEdit } from "@/server/dal/shots";
 
@@ -126,7 +127,7 @@ export function ShotEditFlow({
   const save = async () => {
     if (!dirty) return proceed(back);
     setState("saving");
-    const result = await updateShotAction(shotId, changes());
+    const result = await reachServer(updateShotAction(shotId, changes()));
     if (!result.ok) return setState("failed");
     proceed(back);
   };

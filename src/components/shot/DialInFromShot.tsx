@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { PortionChooser } from "@/components/home/PortionChooser";
 import { Button } from "@/components/ui/Button/Button";
 import { dialInFromShotHref } from "@/lib/fixRoutes";
+import { reachServer } from "@/lib/actionResult";
 import { dialInPortionAction } from "@/server/actions/pull";
 import type { PortionChoice } from "@/server/dal/pull";
 
@@ -22,7 +23,7 @@ export function DialInFromShot({ shotId, label, addBagHref }: { shotId: string; 
   const open = async () => {
     if (busy.current) return;
     busy.current = true;
-    const result = await dialInPortionAction(shotId);
+    const result = await reachServer(dialInPortionAction(shotId));
     busy.current = false;
     // Unknown: the log keeps the shot's own bag while it lasts.
     if (!result.ok) return router.push(dialInFromShotHref(shotId));

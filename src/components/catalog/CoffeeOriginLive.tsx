@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { reachServer } from "@/lib/actionResult";
 import { setCoffeeOriginAction } from "@/server/actions/catalog";
 import { CoffeeOrigin } from "./CoffeeOrigin";
 import { useOriginLabels } from "./useOriginLabels";
@@ -16,7 +17,7 @@ export function CoffeeOriginLive({ beanId, origin }: { beanId: string; origin: s
       origin={origin}
       labels={{ ...labels, set: t("catalog.origin.set"), change: t("catalog.origin.change"), saveFailed: t("states.saveFailed") }}
       onSave={async (next) => {
-        const result = await setCoffeeOriginAction({ beanId, origin: next });
+        const result = await reachServer(setCoffeeOriginAction({ beanId, origin: next }));
         if (result.ok) router.refresh();
         return result.ok;
       }}

@@ -11,6 +11,7 @@ import type { HardwareKind } from "@/domain/capabilities";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/drafts";
 import { withReturnTo } from "@/lib/returnTo";
 import { ADD_PART_PATH, afterAddPart, newPartBuilderHref, SETUP_PATH } from "@/lib/setupRoutes";
+import { reachServer } from "@/lib/actionResult";
 import { addPartAction } from "@/server/actions/parts";
 import type { PartModel } from "@/server/dal/parts";
 
@@ -121,11 +122,11 @@ export function AddPartFlow({
       return;
     }
     setState("saving");
-    const result = await addPartAction({
+    const result = await reachServer(addPartAction({
       hardwareId: draft.model.id,
       nickname: draft.nickname,
       acquired: draft.acquired,
-    });
+    }));
     if (!result.ok) {
       setError(t(`states.${result.error}`));
       setState("failed");

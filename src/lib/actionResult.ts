@@ -1,7 +1,9 @@
 /*
  * What every server action returns: success with its data, or a failure the
  * UI can name. Actions never throw to the client for expected failures, so
- * forms keep their values and say what happened (STORY-01-01-06 AC 3).
+ * forms keep their values and say what happened (STORY-01-01-06 AC 3). A
+ * request that never gets an answer does throw, so client code calls every
+ * action through reachServer, which the lint rule tare/reach-server checks.
  */
 
 /** Each failure maps to a `states.*` message. */
@@ -35,5 +37,19 @@ export async function runAction<T>(body: () => Promise<T>): Promise<ActionResult
     if (name === "NoSessionError") return fail("noSession");
     console.error(error);
     return fail("saveFailed");
+  }
+}
+
+/**
+ * Waits for a server action from the browser. With no connection, or when
+ * the server breaks before it can answer, the call itself throws; that
+ * becomes the same failed save an action reports, so the caller's one
+ * failure path shows its message and frees its buttons.
+ */
+export async function reachServer<T>(request: Promise<T>): Promise<T | { ok: false; error: "saveFailed" }> {
+  try {
+    return await request;
+  } catch {
+    return { ok: false, error: "saveFailed" };
   }
 }

@@ -276,9 +276,10 @@ export function ShotLogScreen({
         className="mt-2 border-t border-line py-4"
       />
       {taste && <div className="mt-6 flex flex-col gap-8 border-t border-line pt-6">{taste}</div>}
-      {notice && <div className="mt-2">{notice}</div>}
       {/* Pinned above the safe area, so Save is always in reach; the toggles may scroll under it. */}
-      <div data-testid="log-save" className="sticky bottom-0 -mx-4 mt-auto bg-paper px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div data-testid="log-save" className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-3 bg-paper px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        {/* Beside Save, which stays in view: the form can be longer than the screen. */}
+        {notice}
         <Button
           variant="primary"
           fullWidth

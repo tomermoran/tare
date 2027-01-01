@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { reachServer } from "@/lib/actionResult";
 import { createInviteAction, pendingInviteAction, withdrawInviteAction } from "@/server/actions/invites";
 import { PeopleScreen, type PeopleRow } from "@/components/screens/PeopleScreen/PeopleScreen";
 import { addPersonAction, removePersonAction, renamePersonAction, type PeopleError } from "@/server/actions/people";
@@ -40,7 +41,7 @@ export function PeopleFlow({ rows, backHref }: { rows: PeopleFlowRow[]; backHref
   const save = async (name: string) => {
     if (!editing) return;
     setEditing({ ...editing, busy: true, error: null });
-    const result = editing.id ? await renamePersonAction(editing.id, name) : await addPersonAction(name);
+    const result = editing.id ? await reachServer(renamePersonAction(editing.id, name)) : await reachServer(addPersonAction(name));
     if (!result.ok) return setEditing({ ...editing, busy: false, error: sheetError(result.error) });
     if (!editing.id) setSaid(t("people.added", { name: name.trim() }));
     setEditing(null);
@@ -50,7 +51,7 @@ export function PeopleFlow({ rows, backHref }: { rows: PeopleFlowRow[]; backHref
   const remove = async () => {
     if (!editing?.id || !open) return;
     setEditing({ ...editing, busy: true, removeFailed: false });
-    const result = await removePersonAction(editing.id);
+    const result = await reachServer(removePersonAction(editing.id));
     if (!result.ok) return setEditing({ ...editing, busy: false, removeFailed: true });
     setSaid(t("people.removed", { name: open.name }));
     setEditing(null);
@@ -62,7 +63,7 @@ export function PeopleFlow({ rows, backHref }: { rows: PeopleFlowRow[]; backHref
     const base: Inviting = { id: row.id, name: row.name, link: null, expiresAt: null, busy: pending, failure: null };
     setInviting(base);
     if (!pending) return;
-    const result = await pendingInviteAction(row.id);
+    const result = await reachServer(pendingInviteAction(row.id));
     if (!result.ok) return setInviting({ ...base, busy: false, failure: "load" });
     // Expired or used meanwhile: a new one can be made.
     setInviting({ ...base, busy: false, link: result.data?.link ?? null, expiresAt: result.data?.expiresAt ?? null });
@@ -71,7 +72,7 @@ export function PeopleFlow({ rows, backHref }: { rows: PeopleFlowRow[]; backHref
   const create = async () => {
     if (!inviting) return;
     setInviting({ ...inviting, busy: true, failure: null });
-    const result = await createInviteAction(inviting.id);
+    const result = await reachServer(createInviteAction(inviting.id));
     if (!result.ok) return setInviting({ ...inviting, busy: false, failure: "create" });
     setInviting({ ...inviting, busy: false, failure: null, link: result.data.link, expiresAt: result.data.expiresAt });
     router.refresh();
@@ -80,7 +81,7 @@ export function PeopleFlow({ rows, backHref }: { rows: PeopleFlowRow[]; backHref
   const withdraw = async () => {
     if (!inviting) return;
     setInviting({ ...inviting, busy: true, failure: null });
-    const result = await withdrawInviteAction(inviting.id);
+    const result = await reachServer(withdrawInviteAction(inviting.id));
     if (!result.ok) return setInviting({ ...inviting, busy: false, failure: "withdraw" });
     setInviting(null);
     setSaid(t("invite.withdrawn"));

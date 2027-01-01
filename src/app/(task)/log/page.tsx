@@ -134,8 +134,8 @@ async function Log({ searchParams }: Pick<PageProps<"/log">, "searchParams">) {
     : { grind: middleGrind(grind), ...NEUTRAL_START, lastBrew: NO_BREW_VALUES, prep: NO_PREP };
   const brew = brewTabs(setup?.machine);
   // A fix keeps the one-tap shot's setup, so there's nothing to switch to.
-  // Dialling in from Brew's recipe: sweetened follows each setup's recipe, or its closest one (STORY-02-01-08 AC 4).
-  const recipeDialIn = prefilled?.mode === "dialIn" && !one(params.fromShot) ? { beanId: one(params.beanId)!, drinkTypeId: prefilled.start.drinkTypeId } : null;
+  // Dialling in from a recipe, on Brew or after servicing: sweetened follows each setup's recipe, or its closest one (STORY-02-01-08 AC 4).
+  const recipeDialIn = prefilled?.mode === "dialIn" && prefilled.start.recipeBeanId ? { beanId: prefilled.start.recipeBeanId, drinkTypeId: prefilled.start.drinkTypeId } : null;
   const sweetenedOn = recipeDialIn
     ? async (setupId: string) => (await getDialInStart({ ...recipeDialIn, setupId }))?.sweetened ?? false
     : undefined;

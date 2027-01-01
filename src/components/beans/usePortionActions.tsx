@@ -7,6 +7,7 @@ import { allowedActions, isDatedAction, type DatedAction, type PortionAction } f
 import type { PortionState } from "@/domain/portionState";
 import { localDayKey } from "@/domain/localDay";
 import { portionStateLabel } from "@/lib/portionStateLabel";
+import { reachServer } from "@/lib/actionResult";
 import { addStockCheckAction, setPortionDateAction, splitPortionAction, takeOffAction, type PortionResult } from "@/server/actions/portions";
 import { DateSheet, PortionActionsSheet, SplitSheet, StockSheet, type StockMode } from "./PortionSheets";
 
@@ -109,18 +110,18 @@ export function usePortionActions(portions: PortionInfo[]): { open: (id: string)
     if (!portion || !dated) return;
     if (day > today()) return setDateError(t("portion.dateFuture"));
     setState("saving");
-    settle(await setPortionDateAction(portion.id, dated, day));
+    settle(await reachServer(setPortionDateAction(portion.id, dated, day)));
   };
   const confirmSplit = async () => {
     if (!portion) return;
     setState("saving");
-    settle(await splitPortionAction(portion.id, take, freezeNew));
+    settle(await reachServer(splitPortionAction(portion.id, take, freezeNew)));
   };
 
   const confirmWeigh = async () => {
     if (!portion) return;
     setState("saving");
-    settle(await (stockMode === "takeOff" ? takeOffAction(portion.id, takeOff) : addStockCheckAction(portion.id, weighed)));
+    settle(await (stockMode === "takeOff" ? reachServer(takeOffAction(portion.id, takeOff)) : reachServer(addStockCheckAction(portion.id, weighed))));
   };
 
   const failure = (retry: () => void) =>

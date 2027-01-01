@@ -18,6 +18,7 @@ import { shotWarnings } from "@/domain/shotWarnings";
 import { journalHref } from "@/lib/journalFilters";
 import { LOG_PATH } from "@/lib/logRoutes";
 import { partHref } from "@/lib/setupRoutes";
+import { reachServer } from "@/lib/actionResult";
 import { loadOlderShotsAction } from "@/server/actions/journal";
 import type { JournalCursor, JournalDivider, JournalFilterOptions, JournalFilters, JournalShot } from "@/server/dal/journal";
 
@@ -130,7 +131,7 @@ export function JournalList({
   const showOlder = async () => {
     if (!older) return;
     setState("loading");
-    const result = await loadOlderShotsAction(older, filters);
+    const result = await reachServer(loadOlderShotsAction(older, filters));
     if (!result.ok) return setState("failed");
     setShots((list) => [...list, ...result.data.shots]);
     setDividers((list) => [...list, ...result.data.dividers]);
