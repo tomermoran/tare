@@ -70,6 +70,8 @@ export async function getPendingSuggestion(key: { beanId: string; setupId: strin
 export type LogStart = {
   setupId: string;
   drinkTypeId: string;
+  /** The coffee whose recipe this starts from, so switching setup can follow its recipes; null from a past shot. */
+  recipeBeanId: string | null;
   /** The portion to log against; null to let the log pick as usual. */
   portionId: string | null;
   /** Fix mode: the one-tap shot's portion, drink and setup stay (STORY-02-03-02 AC 1). */
@@ -159,6 +161,7 @@ export async function getFixStart(shotId: string, suggested?: string): Promise<L
   return {
     setupId: s.setupId,
     drinkTypeId: s.drinkTypeId,
+    recipeBeanId: null,
     portionId: s.portionId,
     locked: true,
     start,
@@ -189,6 +192,7 @@ export async function getDialInFromShot(shotId: string, suggested?: string, port
   return {
     setupId: s.setupId,
     drinkTypeId: s.drinkTypeId,
+    recipeBeanId: null,
     portionId: chosen?.id ?? (portionState(r.portion) === "finished" ? null : s.portionId),
     locked: false,
     start,
@@ -261,6 +265,7 @@ export async function getDialInFromRecipe(key: { drinkTypeId: string; beanId: st
   return {
     setupId,
     drinkTypeId: key.drinkTypeId,
+    recipeBeanId: beanId,
     portionId: key.portionId ?? null,
     locked: false,
     start,
@@ -299,6 +304,7 @@ export async function getRedialStart(eventId: string, recipeId: string, portionI
   return {
     setupId,
     drinkTypeId: recipe.drinkTypeId,
+    recipeBeanId: recipe.beanId,
     portionId: portion?.id ?? null,
     locked: false,
     start,
